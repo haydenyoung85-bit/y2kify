@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Y2Kify
 // @namespace    https://y2kify.com/
-// @version      0.2.1
+// @version      0.2.2
 // @description  Make any website look like 1998. Restyles pages locally in your browser; nothing is sent anywhere.
 // @homepageURL  https://y2kify.com
 // @match        *://*/*
@@ -28,7 +28,7 @@ var Y2K_THEMES = [
   { id: 'news97',     name: "Newsprint '97", blurb: 'Times New Roman, blue links, red and yellow bars, tables.' },
   { id: 'friend05',   name: 'Friendspace 2005', blurb: 'Verdana, powder-blue boxes, a mood and a song.' }
 ];
-var Y2K_DEFAULTS = { globalOn: true, theme: 'homepage98', sites: {} };
+var Y2K_DEFAULTS = { globalOn: true, theme: 'gray98', sites: {} };
 
 /* Userscript-side storage + CSS injection. tools/build.js pastes this between
  * the CSS and engine.js. Works in Tampermonkey, Violentmonkey, Greasemonkey
@@ -167,6 +167,7 @@ const Y2K_HOST = {
       box-shadow:2px 2px 0 rgba(0,0,0,.35);padding:2px 4px;white-space:nowrap}
     .badge button{font:inherit;font-weight:bold;background:none;border:0;padding:0 8px;min-height:44px;min-width:44px;cursor:pointer;color:#0000cc;text-decoration:underline;touch-action:manipulation}
     .badge .dot{color:#808080}
+    @media (pointer:coarse),(max-width:700px){.badge{right:calc(env(safe-area-inset-right,0px) + 10px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)!important}}
     .pill{position:fixed;left:8px;bottom:8px;z-index:2;font:13px Tahoma,Verdana,Arial,sans-serif;background:#ffffe1;
       color:#0000cc;border:1px solid #000;padding:13px 12px;line-height:1;cursor:pointer;opacity:.75;text-decoration:underline}
     .pill:hover{opacity:1}
