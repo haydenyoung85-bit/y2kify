@@ -68,67 +68,55 @@
     return 'unknown';
   }
   // Fill these in once the store listings are live; the big button then goes straight there.
-  const STORE_URL = { chrome: '', edge: '', firefox: '' };
+  // Firefox is on hold: it is never offered as a primary path.
+  const STORE_URL = { chrome: '', edge: '' };
   const isEdge = /\bEdg(e|A|iOS)?\//.test(navigator.userAgent || '');
-  const CTA = {
-    chromium: isEdge ? ['Add to Edge', 'edge'] : ['Add to Chrome', 'chrome'],
-    firefox: ['Add to Firefox', 'firefox']
-  };
   const LABEL = {
     chromium: "Looks like you're on a Chrome-style browser.",
-    firefox: "Looks like you're on Firefox.",
     safari: "Looks like you're on Safari. Safari gets a one-time bookmark.",
-    ios: "Looks like you're on an iPhone or iPad. Paste a link below to try it with no install, or add a Shortcut for every Safari page.",
+    ios: "Looks like you're on an iPhone or iPad. Paste a link above to try it with no install, or add a Shortcut.",
     android: "Looks like you're on Android. You get a one-time bookmark.",
     unknown: "Couldn't tell your browser, so here's the bookmark button. It works nearly everywhere."
   };
   const kind = detect();
   if (kind === 'ios') { document.title = 'Y2Kify'; document.documentElement.classList.add('is-ios'); }
+  // Open an accordion, plus any accordions around it.
+  const openDetails = el => {
+    let d = el && (el.tagName === 'DETAILS' ? el : el.closest('details'));
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+  };
   const cta = $('#cta');
-  if (cta && $('#primary')) {
-  const store = CTA[kind] && STORE_URL[CTA[kind][1]];
-  if (kind === 'ios') {
-    // On iPhone the paste-a-link box is the main action; keep the Chrome mega
-    // button for desktop and hide it here so it does not sit above the box.
-    $('#detected').textContent = LABEL.ios;
-    const src = document.getElementById('path-ios');
-    if (src) {
-      const copy = src.cloneNode(true);
-      copy.removeAttribute('id');
-      copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-      const box = copy.querySelector('.try');
-      if (box) box.id = 'try';
-      const sc = copy.querySelector('.shortcut-block');
-      if (sc) sc.id = 'iphone-shortcut';
-      src.querySelectorAll('#try, #try-url, #iphone-shortcut').forEach(el => el.removeAttribute('id'));
-      $('#primary').append(copy);
-    }
-  } else if (CTA[kind]) {
-    cta.innerHTML = CTA[kind][0] + ' &mdash; it\'s free<small>one click &middot; on by default</small>';
-    if (store) { cta.href = store; cta.rel = 'noopener'; }
-  } else {
-    cta.innerHTML = 'Get the Y2Kify bookmark &mdash; it\'s free<small>takes about 30 seconds</small>';
-    const s1 = $('.s1'); if (s1) s1.textContent = 'Hit the big button up top and follow the picture steps. One time only.';
-    $('#cta-sub').textContent = 'Safari and phones use a bookmark instead of an extension. Pictures below.';
-  }
-  const primaryId = { safari: 'path-safari', ios: 'path-ios', android: 'path-android', unknown: 'path-bookmarklet' }[kind];
   const primary = $('#primary');
-  $('#detected').textContent = LABEL[kind];
-  if (primaryId) {
-    const copy = document.getElementById(primaryId).cloneNode(true);
-    copy.removeAttribute('id');
-    primary.append(copy);
-  } else if (!store) {
-    // Desktop Chrome/Edge/Firefox before the store listing exists.
-    const o = $('#others');
-    primary.innerHTML = '<p><b>The store listing is still being set up,</b> so for now it\'s a quick manual add (about a minute).</p>' +
-      '<p class="btnrow"><a class="dl" href="downloads/y2kify-extension.zip" download>Download Y2Kify</a> <a class="dl" href="#others" id="show-steps">Show me the steps</a></p>';
-    $('#show-steps').addEventListener('click', () => { o.open = true; const t = document.getElementById(kind === 'firefox' ? 'path-firefox' : 'path-chromium'); if (t) t.classList.add('flash'); });
-    cta.addEventListener('click', () => { o.open = true; });
-  } else {
-    primary.innerHTML = '<p>Your browser will ask to add it. Say yes, and every site turns retro.</p>';
-  }
-
+  if (cta && primary) {
+    // Firefox and unknown browsers get the bookmark, never an extension path.
+    const accordion = { chromium: 'inst-chrome', ios: 'inst-ios', android: 'inst-android', safari: 'inst-safari' }[kind] || 'inst-bookmark';
+    const store = kind === 'chromium' && STORE_URL[isEdge ? 'edge' : 'chrome'];
+    $('#detected').textContent = LABEL[kind] || LABEL.unknown;
+    cta.setAttribute('href', '#' + accordion);
+    if (kind === 'ios') {
+      // The paste box in the hero stays the one and only #try. The Chrome button is hidden
+      // by html.is-ios. Shortcut steps stay in the collapsed iPhone accordion so the first
+      // screen stays short; nothing is cloned.
+    } else if (kind === 'chromium') {
+      cta.innerHTML = (isEdge ? 'Get it for Edge' : 'Get it for Chrome') + '<small>free &middot; on by default</small>';
+      if (store) { cta.href = store; cta.rel = 'noopener'; }
+    } else if (kind === 'android' || kind === 'safari') {
+      cta.innerHTML = (kind === 'android' ? 'Get it for Android' : 'Get it for Safari') + '<small>one-time bookmark</small>';
+    } else {
+      cta.innerHTML = 'Get the Y2Kify bookmark<small>takes about 30 seconds</small>';
+    }
+    if (kind === 'chromium' && !store) {
+      // Desktop Chrome/Edge before the store listing exists.
+      primary.innerHTML = '<p><b>The store listing is still being set up,</b> so for now it\'s a quick manual add (about a minute).</p>' +
+        '<p class="btnrow"><a class="dl" href="downloads/y2kify-extension.zip" download>Download Y2Kify</a> <a class="dl" href="#inst-chrome" id="show-steps">Show me the steps</a></p>';
+      $('#show-steps').addEventListener('click', () => {
+        openDetails(document.getElementById('inst-chrome'));
+        const t = document.getElementById('path-chromium'); if (t) t.classList.add('flash');
+      });
+    } else if (kind === 'chromium') {
+      primary.innerHTML = '<p>Your browser will ask to add it. Say yes, and every site turns retro.</p>';
+    }
+    cta.addEventListener('click', () => { if (cta.getAttribute('href').charAt(0) === '#') openDetails(document.getElementById(accordion)); });
   }
 
   /* ---------- bookmarklet buttons ---------- */
@@ -145,7 +133,7 @@
   $$('.codebox').forEach(t => { t.value = code; });
   $$('.show-code').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    const box = a.closest('.path').querySelector('.codebox');
+    const box = a.closest('.path').querySelector('.codebox:not(.shortcut-code)');
     box.hidden = false;
     box.scrollIntoView({ block: 'center' });
   }));
@@ -187,7 +175,7 @@
       say('Copied. Now paste it into a bookmark\'s address field (steps above).');
       if (!btn.classList.contains('ios-copy')) setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('copied'); }, 2500);
     } else {
-      const box = path && path.querySelector('.codebox');
+      const box = path && path.querySelector('.codebox:not(.shortcut-code)');
       if (box) box.hidden = false;
       say('Your phone blocked auto-copy. Press and hold the code box, Select All, Copy.');
     }
@@ -209,13 +197,15 @@
   if (window.matchMedia && matchMedia('(min-width: 761px)').matches) {
     $$('details[data-desktop-open]').forEach(d => { d.open = true; });
   }
-  // nav links into a closed fold open it
+  // links into a closed fold open it (and any folds around it)
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
     const t = document.getElementById(a.getAttribute('href').slice(1));
-    if (!t) return;
-    const d = (t.tagName === 'DETAILS' ? t : t.closest('details')) || t.querySelector('details.fold, details.morebox, details');
-    if (d) d.open = true;
+    if (t) openDetails(t);
   }));
+  if (location.hash.length > 1) {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) { openDetails(t); t.scrollIntoView(); }
+  }
 
   /* ---------- public live counter (hidden until SHOW_PUBLIC_COUNTER) ---------- */
   const party = $('#party');

@@ -445,3 +445,71 @@ body.view-page { margin: 0; padding: 0; display: flex; flex-direction: column; b
   .view-home { display: none; }
   .view-note { font-size: 11px; padding: 3px 6px; }
 }
+
+/* ---- home v5: one-screen landing. Scoped to body.home so sub-pages, /try/, /view/ and /iphone/ are untouched ---- */
+.home .masthead { padding-bottom: 2px; }
+.home .logo { font-size: 64px; letter-spacing: -2px; }
+.home .tagline { margin: 2px 0 8px; font-size: 20px; }
+.home .try { margin: 6px auto 12px; max-width: 34em; }
+.home .try-lg { padding: 12px 12px 12px; }
+.home .try-h { display: none; }
+.home .try-form input { padding: 14px 12px; font-size: 18px; }
+.home .try-form button { padding: 14px 20px; font-size: 22px; }
+.home .try-note { margin-top: 2px; }
+.home .hero > p { margin: 8px 0; }
+.home .mega { max-width: 380px; padding: 10px 14px; font-size: 24px; border-width: 4px; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+.home .mega small { margin-top: 2px; font-size: 13px; }
+.home #cta-sub { display: block; margin: 4px 0 0; font-size: 14px; }
+.home .rainbow { margin: 14px 0; height: 5px; }
+.home #install h2 { margin: 0 0 2px; }
+.home .detected { margin: 2px 0 8px; font-size: 14px; }
+
+/* accordions: Chrome, iPhone, Android, Mac Safari, bookmark */
+.home details.inst, .home #faq details, .home #how { margin: 5px 0; border: 2px solid #808080; background: #f4f4e4; }
+.home details.inst > summary, .home #faq details > summary { padding: 8px 12px; font-size: 16px; font-weight: bold; color: var(--navy); cursor: pointer; background: #dcdcc8; }
+.home details.inst .path { padding: 6px 12px 8px; border-top: 0; }
+.home details.inst .path + .path { border-top: 1px dashed #999; }
+.home details.inst .path p, .home details.inst .path ol { margin: 4px 0; }
+.home #faq > summary { padding: 0; background: none; }
+.home #faq > summary h2 { font-size: 24px; }
+.home #faq details p { padding: 6px 12px; font-size: 16px; }
+.home .path .ios-h { font-size: 16px; }
+.home .share-line a { margin: 0 2px; padding: 2px 8px; font-size: 13px; }
+.home .foot p { margin: 8px 0; }
+.home #support h2 { margin: 0; }
+.home .adslot { height: 70px; }
+
+@media (max-width: 600px) {
+  .home .logo { font-size: 46px; }
+  .home .logo .new { top: 2px; right: -32px; }
+  .home .tagline { margin: 0 0 6px; font-size: 16px; line-height: 1.25; }
+  .home .try-lg { margin: 4px 0 8px; padding: 8px 8px 8px; border-width: 4px; }
+  .home .try-form input { font-size: 17px; padding: 13px 10px; }
+  .home .try-form button { padding: 13px 12px; font-size: 22px; }
+  .home .try-ex, .home .try-note { font-size: 13px; }
+  .home .mega { font-size: 20px; padding: 8px 8px; }
+  .home .mega small { font-size: 12px; }
+  .home #cta-sub { margin-top: 2px; font-size: 12px; }
+  .home .hero > p { margin: 6px 0; }
+  .home .rainbow { margin: 10px 0; height: 4px; }
+  .home details.inst > summary, .home #faq details > summary { padding: 8px 10px; font-size: 15px; }
+  .home #faq details p { padding: 5px 10px; font-size: 15px; }
+  .home #faq > summary h2 { font-size: 20px; }
+  /* demo: one pane at a time, trimmed down */
+  .home .themebar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0; }
+  .home .themebar button { padding: 4px 4px; font-size: 13px; }
+  .home .demo .np-nav, .home .demo .np-search, .home .demo .np-side, .home .demo .np-lead ul, .home .demo .np-lead h4, .home .demo .np-lead > p:not(.meta), .home .demo .np-foot { display: none; }
+  .home .demo .np-img { height: 34px; }
+  .home .demo .np-head { padding: 5px 8px; }
+  .home .demo .np-main { padding: 0 8px 6px; }
+  .home .demos { gap: 6px; }
+  .home .demos figcaption { margin-bottom: 2px; }
+  .home .demo .np h3 { font-size: 15px; }
+  .home .demo { font-size: 12px; }
+  .home #demo .note { font-size: 13px; }
+  .home .shop { grid-template-columns: 1fr; }
+  .home #support > summary + .shop .box p:last-child { margin-top: 4px; }
+  .home .foot .small { font-size: 12px; }
+}
+html.is-ios.home #cta, html.is-ios .home #cta { display: none; }
+.home .pics li .txt { font-size: 15px; }
