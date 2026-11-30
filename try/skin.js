@@ -1,49 +1,55 @@
 /* Y2Kify preview skin. Injected by the preview proxy into the fetched page.
  * Restyles the page, keeps clicks inside the proxy, and blocks login forms.
- * Same look as the bookmarklet. Toggle is not used here: the preview is always on.
+ * Same four themes and the same "Next style" button as the bookmarklet (see bookmarklet-data.js;
+ * keep the theme table in step). The preview is always on, so there is no off/undo here.
+ * The chosen style is remembered in localStorage ("y2kify-theme") on this device only.
  */
 (function () {
   var d = document;
   if (window.__y2kPreview) return;
   window.__y2kPreview = true;
 
-  var css = [
-    'html{background:radial-gradient(#fff 1px,#0000 2px) 0 0/41px 41px,radial-gradient(#ff6 1px,#0000 2px) 17px 23px/59px 59px,#003!important}',
-    'body{background:none!important;padding:28px 0!important}',
-    'body *:not(svg):not(svg *):not(img):not(video):not(canvas):not(i):not([class*=icon]):not(#y2kb):not(#y2kb *){font-family:"Comic Sans MS","Comic Neue",cursive!important;color:#ff9!important;background-color:transparent!important;border-radius:0!important;text-shadow:1px 1px 0 #000}',
-    'body :is(dialog,[role=dialog],[aria-modal=true],[role=menu],[role=listbox],header,nav,[role=banner],[role=navigation]):not(#y2kb):not(#y2kb *){background-color:#006!important}',
-    'a,a *{color:#0ff!important;text-decoration:underline!important}',
-    'a:visited,a:visited *{color:#f9f!important}',
-    'h1,h2,h3{color:#f6f!important;text-shadow:2px 2px #30c!important}',
-    'h1:before,h1:after{content:"\\2605 "}',
-    'hr{border:0!important;height:6px!important;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet)!important}',
-    'img{outline:3px ridge #f0f}',
-    'button,input,select,textarea{color:#000!important;background:#fff!important;text-shadow:none!important}',
-    '#y2kb{position:fixed;top:0;left:0;right:0;z-index:2147483647;height:24px;background:#008;color:#ff0;font:bold 13px "Comic Sans MS",cursive;border-bottom:3px ridge #f0f;display:flex;align-items:center;gap:8px;padding:0 8px}',
-    '#y2kb,#y2kb *{font-family:"Comic Sans MS","Comic Neue",cursive!important;color:#ff0!important;text-shadow:none!important;background:transparent!important}',
-    '#y2kb a{color:#0ff!important;text-decoration:underline!important;flex:none}',
-    '#y2kb marquee{flex:1;min-width:0}',
-    'html:after{content:"Y2KIFY PREVIEW \\2022 logins will not work here \\2022 under construction";position:fixed;left:0;right:0;bottom:0;z-index:2147483647;height:24px;line-height:24px;text-align:center;background:repeating-linear-gradient(45deg,#fc0 0 12px,#111 12px 24px);color:#ff0;font:bold 12px "Comic Sans MS",cursive;text-shadow:1px 1px #000}'
-  ].join('');
+  /* ---- shared theme engine (same code as the bookmarklet) ---- */
+  var I=['homepage98','gray98','news97','friend05'],K='y2kify-theme',N=["Homepage '98",'Gray Box 98',"Newsprint '97",'Friendspace 2005'],E=' ~*~ Y2Kify: this is only a skin, the real site is still theirs ~*~';
+  var T=[
+  ['"Comic Sans MS","Comic Neue",cursive','radial-gradient(#fff 1px,#0000 2px) 0 0/41px 41px,radial-gradient(#ff6 1px,#0000 2px) 17px 23px/59px 59px,#003','#ff9','1px 1px 0 #000','#0ff','#f9f','#006','#f6f','h1,h2,h3{text-shadow:2px 2px #30c!important}h1:before,h1:after{content:"\\2605 "}','border:0!important;height:6px!important;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet)!important','3px ridge #f0f','background:#fff!important','background:#008;color:#ff0;border-bottom:3px ridge #f0f','background:repeating-linear-gradient(45deg,#fc0 0 12px,#111 12px 24px);color:#ff0;text-shadow:1px 1px #000','~*~ Welcome to my homepage!!! ~*~ Please sign my guestbook','UNDER CONSTRUCTION \\2022 you are visitor #003141 \\2022 best viewed at 800x600'],
+  ['Tahoma,"MS Sans Serif",Arial,sans-serif','#c0c0c0','#000','none','#000080','#800080','#c0c0c0','#fff','h1,h2,h3{background:linear-gradient(90deg,#000080,#1084d0)!important;padding:2px 6px!important}','border:0!important;border-top:1px solid #808080!important;border-bottom:1px solid #fff!important;height:0!important','1px solid #404040','background:#c0c0c0!important;border:2px outset #fff!important','background:#000080;color:#fff;border-bottom:2px outset #fff','background:#c0c0c0;color:#000;border-top:2px outset #fff','Y2Kify 98 ~*~ Gray Box edition','Done \\2022 Internet zone'],
+  ['"Times New Roman",Times,serif','#fff','#000','none','#00c','#551a8b','#fff','#000','h1{border-top:6px solid #c00!important}h2{background:#fc0!important;border-left:10px solid #c00!important;padding:1px 8px!important}h3{color:#c00!important}','border:0!important;border-top:1px solid #000!important;height:0!important','1px solid #000','background:#ddd!important;border:2px outset #fff!important','background:#c00;color:#fff;border-bottom:3px solid #fc0','background:#fc0;color:#000;border-top:2px solid #c00','THE Y2KIFY TIMES ~*~ Late Edition','Copyright 1997 \\2022 All rights reserved'],
+  ['Verdana,Geneva,sans-serif','#fff','#000','none','#039','#639','#fff','#036','h1,h2{background:#6698cb!important;padding:3px 8px!important}h1,h1 *,h2,h2 *{color:#fff!important}h3,h4{background:#b1d0f0!important;padding:2px 6px!important}','border:0!important;border-top:1px dashed #6698cb!important;height:0!important','2px solid #b1d0f0','color:#036!important;background:#b1d0f0!important;border:1px solid #6698cb!important','background:#6698cb;color:#fff;border-bottom:1px solid #036','background:#b1d0f0;color:#036','Friendspace ~*~ Welcome back! You have 0 new messages','Friendspace \\2022 2005 \\2022 Mood: nostalgic']
+  ];
+  function css(t,f,x){var p=T[t],F=p[0],X=':not(#y2kb):not(#y2kb *):not(#y2kt)';
+  return ['html{background:'+p[1]+'!important}','body{background:none!important;padding:28px 0!important}',
+  'body *:where(:not(svg):not(svg *):not(img):not(video):not(canvas):not(i):not([class*=icon])'+X+'){font-family:'+F+'!important;color:'+p[2]+'!important;background-color:transparent!important;border-radius:0!important;text-shadow:'+p[3]+'}',
+  'body :is(dialog,[role=dialog],[aria-modal=true],[role=menu],[role=listbox],header,nav,[role=banner],[role=navigation])'+X+'{background-color:'+p[6]+'!important}',
+  'a,a *{color:'+p[4]+'!important;text-decoration:underline!important}','a:visited,a:visited *{color:'+p[5]+'!important}',
+  'h1,h2,h3,:is(h1,h2,h3) *{color:'+p[7]+'!important}',p[8],'hr{'+p[9]+'}','img{outline:'+p[10]+'}',
+  'button:not(#y2kt),input,select,textarea{color:#000!important;background:#fff!important;text-shadow:none!important}',
+  'button:not(#y2kt),input[type=button],input[type=submit]{'+p[11]+'}',
+  '#y2kb{position:fixed;top:0;left:0;right:0;z-index:2147483647;height:24px;font:bold 13px/24px '+F+';'+p[12]+'}',
+  'html:after{content:"'+(f||p[15])+'";position:fixed;left:0;right:0;bottom:0;z-index:2147483647;height:24px;text-align:center;font:bold 12px/24px '+F+';'+p[13]+'}',
+  '#y2kt{position:fixed!important;right:8px!important;bottom:32px!important;z-index:2147483647!important;display:block!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:4px 10px!important;font:bold 12px/1.25 '+F+'!important;text-align:center!important;white-space:pre!important;cursor:pointer!important;color:#000!important;background:#ffc!important;border:2px outset #fff!important;border-radius:0!important;box-shadow:2px 2px 0 #0007!important;text-shadow:none!important;touch-action:manipulation}',x||''].join('')}
+  function ld(){var i=-1;try{i=I.indexOf(localStorage.getItem(K));if(i<0)i=I.indexOf(JSON.parse(localStorage.getItem('y2kify')).theme)}catch(e){}return i<0?0:i}
+  function mk(mt,f,x){var t=ld(),sh,st,m=d.createElement('marquee'),b=d.createElement('button');
+  function ap(){var c=css(t,f,x);try{if(!sh){var s=new CSSStyleSheet();d.adoptedStyleSheets=Array.from(d.adoptedStyleSheets).concat(s);sh=s}sh.replaceSync(c)}catch(e){if(!st){st=d.createElement('style');(d.head||d.documentElement).appendChild(st)}st.textContent=c}
+  m.textContent=mt||T[t][14]+E;b.textContent='Next style ▸\n'+N[t];b.setAttribute('aria-label','Y2Kify: next style, now '+N[t])}
+  b.id='y2kt';b.type='button';b.title='Y2Kify: switch to the next style';
+  b.onclick=function(e){e.preventDefault();e.stopPropagation();t=t>2?0:t+1;try{localStorage.setItem(K,I[t])}catch(x){}ap()};
+  ap();return{m:m,b:b,rm:function(){b.remove();if(sh)d.adoptedStyleSheets=Array.from(d.adoptedStyleSheets).filter(function(x){return x!==sh});if(st)st.remove()}}}
 
-  var sheet;
-  try {
-    sheet = new CSSStyleSheet();
-    sheet.replaceSync(css);
-    d.adoptedStyleSheets = Array.from(d.adoptedStyleSheets).concat(sheet);
-  } catch (e) {
-    sheet = d.createElement('style');
-    sheet.textContent = css;
-    (d.head || d.documentElement).appendChild(sheet);
-  }
-
+  /* ---- preview-only chrome ---- */
   var embedded = false;
   try { embedded = window.top !== window; } catch (e) { embedded = true; }
-  if (embedded) {
-    css += 'body{padding-top:8px!important}#y2kb{display:none!important}';
-    // Re-apply the extra rule on the same sheet if we can.
-    try { if (sheet && sheet.replaceSync) sheet.replaceSync(css); else if (sheet && sheet.textContent != null) sheet.textContent = css; } catch (e2) {}
-  }
+
+  // The top bar here carries two links, so it is a flex row. Its links keep the bar's colour.
+  var extra = '#y2kb{display:flex;align-items:center;gap:8px;padding:0 8px}#y2kb a{color:inherit!important;flex:none}#y2kb marquee{flex:1;min-width:0}';
+  // Inside the /view/ frame the page has its own bar, so ours is hidden (the style button stays).
+  if (embedded) extra += 'body{padding-top:8px!important}#y2kb{display:none!important}';
+
+  var ui = mk(
+    '~*~ Preview only ~*~ Logins, banks, Google and Instagram will not work through this ~*~ The real site is still theirs ~*~',
+    'Y2KIFY PREVIEW \\2022 logins will not work here \\2022 under construction',
+    extra
+  );
 
   var bar = d.createElement('div');
   bar.id = 'y2kb';
@@ -52,17 +58,17 @@
   home.target = '_top';
   home.rel = 'noopener';
   home.textContent = 'Y2Kify';
-  var mq = d.createElement('marquee');
-  mq.textContent = '~*~ Preview only ~*~ Logins, banks, Google and Instagram will not work through this ~*~ The real site is still theirs ~*~';
   var again = d.createElement('a');
   again.href = 'https://y2kify.com/#try';
   again.target = '_top';
   again.rel = 'noopener';
   again.textContent = 'try another';
   bar.appendChild(home);
-  bar.appendChild(mq);
+  bar.appendChild(ui.m);
   bar.appendChild(again);
-  if (!embedded) (d.documentElement || d.body).appendChild(bar);
+  var root = d.documentElement || d.body;
+  if (!embedded) root.appendChild(bar);
+  root.appendChild(ui.b);
 
   try {
     var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
@@ -99,6 +105,7 @@
 
   function rewriteAnchor(a) {
     if (!a || !a.getAttribute) return;
+    if (a.closest && a.closest('#y2kb')) return;
     var raw = a.getAttribute('href');
     if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel|sms|data):/i.test(raw)) return;
     var next = proxied(raw);

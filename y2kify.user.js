@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Y2Kify
 // @namespace    https://y2kify.com/
-// @version      0.2.0
+// @version      0.2.1
 // @description  Make any website look like 1998. Restyles pages locally in your browser; nothing is sent anywhere.
 // @homepageURL  https://y2kify.com
 // @match        *://*/*
@@ -163,12 +163,12 @@ const Y2K_HOST = {
     .top,.bot{position:fixed;left:0;right:0;z-index:1;overflow:hidden;white-space:nowrap;pointer-events:none;user-select:none}
     .top{top:0}.bot{bottom:0}
     .badge{position:fixed;right:8px;z-index:2;display:flex;gap:5px;align-items:center;max-width:92vw;
-      font:11px/1.25 Tahoma,Verdana,Arial,sans-serif;background:#ffffe1;color:#000;border:1px solid #000;
-      box-shadow:2px 2px 0 rgba(0,0,0,.35);padding:3px 6px;white-space:nowrap}
-    .badge button{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:#0000cc;text-decoration:underline}
+      font:13px/1.25 Tahoma,Verdana,Arial,sans-serif;background:#ffffe1;color:#000;border:1px solid #000;
+      box-shadow:2px 2px 0 rgba(0,0,0,.35);padding:2px 4px;white-space:nowrap}
+    .badge button{font:inherit;font-weight:bold;background:none;border:0;padding:0 8px;min-height:44px;min-width:44px;cursor:pointer;color:#0000cc;text-decoration:underline;touch-action:manipulation}
     .badge .dot{color:#808080}
-    .pill{position:fixed;left:8px;bottom:8px;z-index:2;font:11px Tahoma,Verdana,Arial,sans-serif;background:#ffffe1;
-      color:#0000cc;border:1px solid #000;padding:2px 7px;cursor:pointer;opacity:.75;text-decoration:underline}
+    .pill{position:fixed;left:8px;bottom:8px;z-index:2;font:13px Tahoma,Verdana,Arial,sans-serif;background:#ffffe1;
+      color:#0000cc;border:1px solid #000;padding:13px 12px;line-height:1;cursor:pointer;opacity:.75;text-decoration:underline}
     .pill:hover{opacity:1}
     @keyframes blink{50%{visibility:hidden}}
     @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -324,7 +324,7 @@ const Y2K_HOST = {
       frag.appendChild(parse(c.html));
       frag.appendChild(parse(
         '<div class="badge"><b>Y2Kify</b><span class="dot">&middot;</span>' +
-        '<button data-act="theme" title="Next theme" data-k="theme"></button>' +
+        '<button data-act="theme" title="Next theme">Style: <span data-k="theme"></span> &#9656;</button>' +
         '<span class="dot">&middot;</span><button data-act="off" title="Turn Y2Kify off">off</button></div>'));
       frag.querySelector('[data-act="off"]').addEventListener('click', () => userChange(false, effective().theme));
       frag.querySelector('[data-act="theme"]').addEventListener('click', () => {
