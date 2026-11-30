@@ -1,6 +1,7 @@
-/* Y2Kify landing page script. Plain JS, no dependencies, no network calls.
- * Does four things: builds the before/after demo, labels the big install button
- * and picks the install path for your browser, wires up the bookmarklet buttons, and runs the hit counter. */
+/* Y2Kify landing page script. Plain JS, no dependencies.
+ * Builds the before/after demo, labels the big install button and picks the
+ * install path for your browser, wires the bookmarklet and Shortcut buttons,
+ * runs the "try a site" preview box, and runs the hit counter. */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -77,7 +78,7 @@
     chromium: "Looks like you're on a Chrome-style browser.",
     firefox: "Looks like you're on Firefox.",
     safari: "Looks like you're on Safari. Safari gets a one-time bookmark.",
-    ios: "Looks like you're on an iPhone or iPad. You get a one-time bookmark (4 taps).",
+    ios: "Looks like you're on an iPhone or iPad. Paste a link below to try it with no install, or add a Shortcut for every Safari page.",
     android: "Looks like you're on Android. You get a one-time bookmark.",
     unknown: "Couldn't tell your browser, so here's the bookmark button. It works nearly everywhere."
   };
@@ -86,7 +87,23 @@
   const cta = $('#cta');
   if (cta && $('#primary')) {
   const store = CTA[kind] && STORE_URL[CTA[kind][1]];
-  if (CTA[kind]) {
+  if (kind === 'ios') {
+    // On iPhone the paste-a-link box is the main action; keep the Chrome mega
+    // button for desktop and hide it here so it does not sit above the box.
+    $('#detected').textContent = LABEL.ios;
+    const src = document.getElementById('path-ios');
+    if (src) {
+      const copy = src.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      const box = copy.querySelector('.try');
+      if (box) box.id = 'try';
+      const sc = copy.querySelector('.shortcut-block');
+      if (sc) sc.id = 'iphone-shortcut';
+      src.querySelectorAll('#try, #try-url, #iphone-shortcut').forEach(el => el.removeAttribute('id'));
+      $('#primary').append(copy);
+    }
+  } else if (CTA[kind]) {
     cta.innerHTML = CTA[kind][0] + ' &mdash; it\'s free<small>one click &middot; on by default</small>';
     if (store) { cta.href = store; cta.rel = 'noopener'; }
   } else {
@@ -195,7 +212,8 @@
   // nav links into a closed fold open it
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
     const t = document.getElementById(a.getAttribute('href').slice(1));
-    const d = t && t.querySelector('details.fold');
+    if (!t) return;
+    const d = (t.tagName === 'DETAILS' ? t : t.closest('details')) || t.querySelector('details.fold, details.morebox, details');
     if (d) d.open = true;
   }));
 
@@ -211,6 +229,128 @@
         $('#party-n').textContent = n.toLocaleString('en-US');
         party.hidden = false;
       });
+  }
+
+  /* ---------- shortcut copy + iCloud add button ---------- */
+  const shortcutCode = window.Y2K_SHORTCUT || '';
+  const icloud = window.Y2K_ICLOUD_SHORTCUT || '';
+  $$('.icloud-add').forEach(a => {
+    if (icloud) { a.href = icloud; a.hidden = false; }
+    else { a.hidden = true; a.removeAttribute('href'); }
+  });
+  async function copyText(text) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* try the old way */ }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e) { ok = false; }
+    }
+    unselect();
+    return ok;
+  }
+  $$('.copy-shortcut').forEach(btn => btn.addEventListener('click', async () => {
+    const ok = await copyText(shortcutCode);
+    const box = btn.closest('.path, .ios-block, .shortcut-block, body') && (btn.closest('.path') || btn.closest('.shortcut-block') || document).querySelector('.shortcut-code');
+    if (ok) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = '\u2714 Copied! Now step 4';
+      btn.classList.add('copied');
+      say('Copied. In Shortcuts, tap the code box, Select All, then Paste.');
+    } else {
+      if (box) box.hidden = false;
+      say('Auto-copy was blocked. Press and hold the code box, Select All, Copy.');
+    }
+    const block = btn.closest('.shortcut-block') || btn.closest('.ios-block');
+    if (block) {
+      const y = window.scrollY + block.getBoundingClientRect().top - 6;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+  }));
+  $$('.show-shortcut-code').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const box = (a.closest('.path') || a.closest('.shortcut-block') || document).querySelector('.shortcut-code');
+    if (box) { box.hidden = false; box.scrollIntoView({ block: 'center' }); }
+  }));
+  $$('.shortcut-code').forEach(t => { t.value = shortcutCode; });
+
+  /* ---------- try-a-site box and /view/ preview ---------- */
+  function proxyOrigin() {
+    if (window.Y2K_PROXY) return String(window.Y2K_PROXY).replace(/\/$/, '');
+    if (local) return 'http://127.0.0.1:8787';
+    return '';
+  }
+  function looksPrivate(host) {
+    const h = String(host || '').replace(/^\[|\]$/g, '').toLowerCase().replace(/\.+$/, '');
+    if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return true;
+    if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(h)) return true;
+    const m = h.match(/^172\.(\d+)\./);
+    if (m && +m[1] >= 16 && +m[1] <= 31) return true;
+    if (/^\d+$/.test(h)) return true;
+    if (h.includes(':') && (h === '::1' || h.startsWith('fe80:') || h.startsWith('fc') || h.startsWith('fd'))) return true;
+    return false;
+  }
+  function normalizeTarget(raw) {
+    let s = (raw || '').trim();
+    if (!s) return { error: 'Paste a website address first.' };
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+    let u;
+    try { u = new URL(s); } catch (e) { return { error: 'That does not look like a web address.' }; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return { error: 'Only http and https addresses work here.' };
+    if (looksPrivate(u.hostname)) return { error: 'That address is not a public website.' };
+    return { url: u.href };
+  }
+  function viewUrl(url) {
+    return '/view/?u=' + encodeURIComponent(url);
+  }
+  $$('.try-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = form.querySelector('input[name="u"], #try-url');
+      const got = normalizeTarget(input && input.value);
+      const err = form.querySelector('.try-err') || (form.parentElement && form.parentElement.querySelector('.try-err')) || $('#view-msg');
+      const show = (m) => { if (err) { err.textContent = m; err.hidden = false; } say(m); };
+      if (got.error) { show(got.error); return; }
+      if (!proxyOrigin()) {
+        show('The preview server is not live yet. Use the extension, Shortcut, or bookmark instead.');
+        return;
+      }
+      location.href = viewUrl(got.url);
+    });
+  });
+  $$('.try-ex a[data-url]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (!proxyOrigin()) {
+      say('The preview server is not live yet. Use the extension, Shortcut, or bookmark instead.');
+      return;
+    }
+    location.href = viewUrl(a.getAttribute('data-url'));
+  }));
+
+  const frame = $('#view-frame');
+  if (frame) {
+    const raw = new URLSearchParams(location.search).get('u') || '';
+    const input = $('#try-url');
+    if (input && raw) input.value = raw;
+    const origin = proxyOrigin();
+    const info = $('#view-msg');
+    const got = raw ? normalizeTarget(raw) : { error: 'Paste a website address above to preview it.' };
+    if (!origin) {
+      if (info) { info.hidden = false; info.textContent = 'The preview server is not live yet.'; }
+    } else if (got.error) {
+      if (info) { info.hidden = false; info.textContent = got.error; }
+    } else {
+      frame.src = origin + '/?u=' + encodeURIComponent(got.url);
+      frame.hidden = false;
+    }
   }
 
   /* ---------- hit counter (local to your browser) ---------- */

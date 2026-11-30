@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Y2Kify</title>
-<meta name="description" content="Add Y2Kify to Safari on iPhone in 4 steps: copy, bookmark, edit, paste. Then any website looks like 1998.">
+<title>Y2Kify on iPhone: try a site now, or add a Shortcut</title>
+<meta name="description" content="Make any website look like 1998 on iPhone. Paste a URL with no install, or add a Safari Shortcut in a few taps.">
 <link rel="canonical" href="https://y2kify.com/iphone/">
 <meta name="theme-color" content="#008080">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -12,27 +12,65 @@
 </head>
 <body class="iphone-page">
 <div class="page">
-      <article class="path ios" data-name="iPhone / iPad">
-        <div class="ios-block">
-          <p class="ios-h">iPhone: 4 steps, one time</p>
-          <ol class="ios-steps">
-            <li><span class="sn">1</span><button type="button" class="copy-btn ios-copy">Tap here to copy</button></li>
-            <li><span class="sn">2</span><span>Safari <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Add Bookmark to</b> &rsaquo; <b>Save</b></span></li>
-            <li><span class="sn">3</span><span><b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; hold <b>Y2Kify</b> &rsaquo; <b>Edit</b></span></li>
-            <li><span class="sn">4</span><span>Clear address &rsaquo; <b>Paste</b> &rsaquo; <b>Save</b>. Done!</span></li>
-          </ol>
-        </div>
-        <p class="ios-note"><b class="k">&middot;&middot;&middot;</b> = Safari's own button at the bottom right of your screen. Use that, not anything on this page.</p>
-        <p class="ios-note">To use it: on any site, <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; <b>Y2Kify</b>. Tap it again to undo.</p>
-        <p class="ios-note small">No <b class="k">&middot;&middot;&middot;</b> button? Your tabs are on the bottom bar: in step 2 hold the book icon &rsaquo; <b>Add Bookmark</b>; in step 3 tap the book icon. Older iPhones: Share &rsaquo; <b>Add Bookmark</b>.</p>
-        <p class="ios-note small">Copy not working? <a href="#" class="show-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
-        <textarea class="codebox" readonly rows="3" aria-label="Bookmark code" hidden></textarea>
-        <p class="ios-note small">Prefer an app? Get the free <b>Userscripts</b> app, then open <a href="../y2kify.user.js">y2kify.com/y2kify.user.js</a> in Safari.</p>
-      </article>
+  <p class="tiny">~*~ Y2Kify for iPhone ~*~</p>
+  <p class="iphone-brand"><a href="../">Y2Kify</a></p>
+
+  <section class="try try-lg" id="try">
+    <p class="try-h">Paste any link <span class="try-new">no install</span></p>
+    <form class="try-form" action="/view/" method="get">
+      <label class="sr" for="try-url">Website address</label>
+      <input id="try-url" name="u" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="paste a website, e.g. wikipedia.org">
+      <button type="submit">Y2Kify it</button>
+    </form>
+    <p class="try-ex">Try <a href="/view/?u=https://en.wikipedia.org/wiki/Year_2000_problem" data-url="https://en.wikipedia.org/wiki/Year_2000_problem">Wikipedia</a>,
+      <a href="/view/?u=https://www.bbc.com/news" data-url="https://www.bbc.com/news">BBC News</a>,
+      or <a href="/view/?u=https://blog.cloudflare.com/" data-url="https://blog.cloudflare.com/">a blog</a>.</p>
+    <p class="try-note">Logins, banks, Google and Instagram will not work through this preview.</p>
+    <p class="try-err" hidden role="status"></p>
+  </section>
+
+  <article class="path ios" data-name="iPhone / iPad">
+    <div class="shortcut-block" id="iphone-shortcut">
+      <p class="ios-h">Want it on every Safari page? Add a Shortcut</p>
+      <p class="ios-note">One-time setup. Then: open a site, tap Share, tap Y2Kify.</p>
+      <p><button type="button" class="copy-btn ios-copy copy-shortcut">Tap to copy the Shortcut code</button>
+      <a class="dl icloud-add" hidden href="#">Add Shortcut</a></p>
+      <ol class="ios-steps wrap">
+        <li><span class="sn">1</span><span>Settings &rsaquo; Shortcuts &rsaquo; Advanced &rsaquo; turn on <b>Allow Running Scripts</b></span></li>
+        <li><span class="sn">2</span><span>Open the <b>Shortcuts</b> app, tap <b>+</b> (top right)</span></li>
+        <li><span class="sn">3</span><span>Search <b>Run JavaScript on Webpage</b> and add it</span></li>
+        <li><span class="sn">4</span><span>In the code box: Select All, delete, <b>Paste</b></span></li>
+        <li><span class="sn">5</span><span>Name it <b>Y2Kify</b>. Tap the name (or the little <b>i</b>) &rsaquo; turn on <b>Show in Share Sheet</b></span></li>
+        <li><span class="sn">6</span><span>Under <b>Receive</b>, leave only <b>Safari webpages</b> on. Tap <b>Done</b>, then <b>Done</b> again</span></li>
+      </ol>
+      <p class="ios-note">To use it: in Safari, tap the Share button, then <b>Y2Kify</b>. The first time, tap <b>Allow</b>. Tap it again to undo.</p>
+      <p class="ios-note small">Copy not working? <a href="#" class="show-shortcut-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
+      <textarea class="codebox shortcut-code" readonly rows="3" aria-label="Shortcut JavaScript" hidden></textarea>
+      <p class="ios-note small">Once this Shortcut exists on one iPhone, we can swap in a one-tap <b>Add Shortcut</b> link. That's waiting on an iCloud share link.</p>
+    </div>
+    <details class="bm-fallback">
+      <summary>Older way: the bookmark (4 steps)</summary>
+      <div class="ios-block">
+        <ol class="ios-steps">
+          <li><span class="sn">1</span><button type="button" class="copy-btn ios-copy">Tap here to copy</button></li>
+          <li><span class="sn">2</span><span>Safari <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Add Bookmark to</b> &rsaquo; <b>Save</b></span></li>
+          <li><span class="sn">3</span><span><b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; hold <b>Y2Kify</b> &rsaquo; <b>Edit</b></span></li>
+          <li><span class="sn">4</span><span>Clear address &rsaquo; <b>Paste</b> &rsaquo; <b>Save</b>. Done!</span></li>
+        </ol>
+      </div>
+      <p class="ios-note"><b class="k">&middot;&middot;&middot;</b> = Safari's own button at the bottom right of your screen. Use that, not anything on this page.</p>
+      <p class="ios-note">To use it: on any site, <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; <b>Y2Kify</b>. Tap it again to undo.</p>
+      <p class="ios-note small">No <b class="k">&middot;&middot;&middot;</b> button? Your tabs are on the bottom bar: in step 2 hold the book icon &rsaquo; <b>Add Bookmark</b>; in step 3 tap the book icon. Older iPhones: Share &rsaquo; <b>Add Bookmark</b>.</p>
+      <p class="ios-note small">Copy not working? <a href="#" class="show-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
+      <textarea class="codebox" readonly rows="3" aria-label="Bookmark code" hidden></textarea>
+      <p class="ios-note small">Prefer an app? Get the free <b>Userscripts</b> app, then open <a href="../y2kify.user.js">y2kify.com/y2kify.user.js</a> in Safari.</p>
+    </details>
+  </article>
   <p class="msg" id="bm-msg" role="status"></p>
   <hr class="rainbow">
-  <p class="small">This page is the Y2Kify iPhone installer. It makes any website look like 1998, inside your own Safari. <a href="../">More about Y2Kify</a></p>
+  <p class="small">This page is the Y2Kify iPhone setup. The preview box loads a site through our server (don't use it for logins). The Shortcut and bookmark run only in your Safari. <a href="../">More about Y2Kify</a></p>
 </div>
+<script src="../try/config.js"></script>
 <script src="../bookmarklet-data.js"></script>
 <script src="../app.js"></script>
 </body>

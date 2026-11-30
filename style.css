@@ -374,3 +374,74 @@ details#others > summary { padding: 8px 12px; font-size: 18px; font-weight: bold
 html.is-ios .gifwrap { display: none; }
 .iphone-page .page { padding-top: 8px; }
 .iphone-page .path { padding: 0; border: 0; }
+
+
+/* ---- try-any-site box ---- */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.try { margin: 12px auto 14px; max-width: 36em; padding: 10px 12px 12px; text-align: center; background: #fff8c8; border: 4px ridge #c0c0c0; }
+.try-h { margin: 0 0 8px; font: bold 20px/1.2 var(--comic); color: var(--navy); }
+.try-new { display: inline-block; margin-left: 4px; padding: 0 5px; font: bold 11px var(--comic); color: #ff0; background: #c00; vertical-align: 4px; transform: rotate(-6deg); }
+.try-form { display: flex; gap: 6px; align-items: stretch; }
+.try-form input { flex: 1; min-width: 0; padding: 8px 10px; font: 16px var(--serif); color: #000; background: #fff; border: 2px inset #808080; }
+.try-form button { flex: none; padding: 8px 14px; font: bold 16px var(--comic); color: #000; background: #ffe14d; border: 3px outset #fff3a8; cursor: pointer; }
+.try-form button:active { border-style: inset; }
+.try-ex, .try-note, .try-err { margin: 6px 0 0; font: 14px/1.35 var(--comic); color: #222; }
+.try-note { color: #444; }
+.try-err { color: #a00; font-weight: bold; }
+.try-lg { max-width: none; margin: 0 0 12px; padding: 14px 12px 16px; border-width: 5px; background: #fff4a0; }
+.try-lg .try-h { font-size: 24px; }
+.try-lg .try-form input { padding: 12px 12px; font-size: 17px; }
+.try-lg .try-form button { padding: 12px 18px; font-size: 20px; }
+.path .try-lg { text-align: center; }
+html.is-ios #cta, html.is-ios #cta-sub { display: none; }
+html.is-ios #install > h2 { display: none; }
+
+
+/* ---- iPhone shortcut steps (may wrap) + bookmark fallback ---- */
+.ios-steps.wrap li { white-space: normal; align-items: flex-start; }
+.shortcut-block { padding: 6px 8px 8px; background: #fff; border: 3px double var(--navy); }
+.shortcut-block .copy-shortcut { width: 100%; margin: 6px 0; }
+.icloud-add { margin-left: 6px; }
+.icloud-add[hidden] { display: none !important; }
+.bm-fallback { margin: 8px 0 0; border: 2px solid #808080; background: #f4f4e4; }
+.bm-fallback > summary { padding: 6px 8px; font: bold 14px var(--comic); color: var(--navy); cursor: pointer; background: #dcdcc8; }
+.bm-fallback .ios-block { margin-top: 6px; }
+.iphone-brand { margin: 0 0 8px; text-align: center; font: bold 28px/1 var(--comic); }
+.iphone-brand a { color: var(--navy); text-decoration: none; text-shadow: 1px 1px 0 var(--gold); }
+.iphone-page .try { margin-top: 6px; }
+
+/* ---- /view/ preview chrome (fills the phone screen, no page scroll) ---- */
+html:has(body.view-page), body.view-page { height: 100%; }
+body.view-page { margin: 0; padding: 0; display: flex; flex-direction: column; background: var(--teal); }
+.view-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--navy); color: #ff0; border-bottom: 3px ridge #f0f; }
+.view-logo { flex: none; font: bold 20px var(--comic); color: #ff0; text-decoration: none; text-shadow: 2px 2px 0 #000; }
+.view-logo:hover { color: #ff0; background: transparent; }
+.view-form { flex: 1; min-width: 0; display: flex; gap: 4px; }
+.view-form input { flex: 1; min-width: 0; padding: 6px 8px; font: 16px var(--serif); border: 2px inset #808080; }
+.view-form button { flex: none; padding: 6px 10px; font: bold 14px var(--comic); color: #000; background: #ffe14d; border: 3px outset #fff3a8; cursor: pointer; }
+.view-home { flex: none; font: 13px var(--comic); color: #0ff; }
+.view-home:hover { color: #ff0; background: transparent; }
+.view-note { margin: 0; padding: 4px 8px; font: 12px/1.3 var(--comic); color: #ff0; background: #400040; }
+.view-msg { margin: 12px; padding: 10px; font: 16px var(--comic); color: #000; background: #ffffcc; border: 3px ridge #c0c0c0; }
+#view-frame { flex: 1; width: 100%; border: 0; background: #003; min-height: 0; }
+
+@media (max-width: 600px) {
+  .try { margin: 8px 0 10px; padding: 8px 8px 10px; }
+  .try-h { font-size: 17px; }
+  .try-lg .try-h { font-size: 20px; }
+  .try-form { flex-direction: column; }
+  .try-form button { padding: 10px 12px; font-size: 18px; }
+  .try-lg .try-form button { padding: 12px; font-size: 20px; }
+  body.view-page .try-form, .view-form { flex-direction: row; }
+  .try-ex, .try-note { font-size: 13px; }
+  .topnav { font-size: 13px; }
+  .shortcut-block { padding: 6px; }
+  .ios-steps.wrap li { font-size: 14px; line-height: 1.3; padding: 4px 0; }
+  .iphone-brand { font-size: 24px; }
+  .view-bar { flex-wrap: nowrap; gap: 6px; padding: 4px 6px; }
+  .view-logo { font-size: 16px; }
+  .view-form { flex: 1 1 auto; min-width: 0; }
+  .view-form button { padding: 6px 8px; font-size: 14px; }
+  .view-home { display: none; }
+  .view-note { font-size: 11px; padding: 3px 6px; }
+}

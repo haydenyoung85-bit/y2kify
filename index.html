@@ -24,14 +24,14 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"Y2Kify","url":"https://y2kify.com/","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, iOS (Safari bookmarklet), Android","description":"A free browser extension, bookmarklet and userscript that restyles any website to look like a 1998 homepage, locally in your browser.","image":"https://y2kify.com/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"SoftwareApplication","name":"Y2Kify","url":"https://y2kify.com/","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, iOS (Safari Shortcut, bookmarklet, or no-install preview), Android","description":"A free browser extension, bookmarklet and userscript that restyles any website to look like a 1998 homepage, locally in your browser.","image":"https://y2kify.com/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is Y2Kify really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The extension, bookmarklet and four themes are free. There is an optional tip jar and a planned $3 theme pack on y2kify.com only."}},
-{"@type":"Question","name":"Does Y2Kify work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a Safari bookmark. Tap Copy, add a bookmark, paste the code, and tap it on any page. There is no App Store app."}},
+{"@type":"Question","name":"Does Y2Kify work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The fastest way is the Try any site box on y2kify.com: paste a web address, no install. To restyle the real page in Safari, add a Shortcut or a bookmark. There is no App Store app."}},
 {"@type":"Question","name":"Is it on by default?","acceptedAnswer":{"@type":"Answer","text":"Yes. After you install the extension, every site is retro. Click the toolbar icon for a big ON/OFF switch."}},
-{"@type":"Question","name":"Does Y2Kify see or store the pages I visit?","acceptedAnswer":{"@type":"Answer","text":"No. It only changes how a page looks inside your own browser. Pages are never proxied, copied or sent anywhere. Y2Kify only sends anonymous daily +1 usage counts with no URLs or IDs."}},
+{"@type":"Question","name":"Does Y2Kify see or store the pages I visit?","acceptedAnswer":{"@type":"Answer","text":"The extension, bookmark and Shortcut only change how a page looks inside your own browser. Those paths never proxy, copy or send the page. The optional Try any site box on y2kify.com loads a preview through our server so we can restyle it; do not use that box for logins, banks, email, Google or Instagram. We do not keep the page. Y2Kify only sends anonymous daily +1 usage counts with no URLs or IDs."}},
 {"@type":"Question","name":"Does it add ads to other websites?","acceptedAnswer":{"@type":"Answer","text":"Never. Y2Kify only restyles pages. Any ad slot lives on y2kify.com itself."}},
-{"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome, Edge, Brave, Opera and Firefox as an extension; Safari, iPhone and Android through a bookmarklet."}}
+{"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome, Edge, Brave, Opera and Firefox as an extension; Safari, iPhone and Android through a Shortcut or bookmarklet; any phone or computer can also paste a URL into the Try any site box on y2kify.com."}}
 ]}]}
 </script>
 <link rel="stylesheet" href="style.css">
@@ -45,7 +45,7 @@
     <p class="tagline">make any <u>live</u> website look like 1998</p>
     <div class="ticker" aria-hidden="true"><span>&#9733; free &#9733; runs only in your browser &#9733; works on iPhone &#9733; no cookies were harmed &#9733; please sign my guestbook (it doesn't exist) &#9733; you've got mail &#9733; best viewed in Netscape &#9733;</span></div>
     <nav class="topnav" aria-label="Sections">
-      <a href="#install">Install</a> | <a href="#demo">Demo</a> | <a href="#faq">FAQ</a> | <a href="#support">Tip jar</a>
+      <a href="#try">Try a site</a> | <a href="#install">Install</a> | <a href="#demo">Demo</a> | <a href="#faq">FAQ</a> | <a href="#support">Tip jar</a>
     </nav>
   </header>
 
@@ -106,23 +106,55 @@
     </details>
 
     <details id="phones" class="morebox">
-      <summary>On iPhone, Android or Safari? Use the bookmark</summary>
+      <summary>On iPhone, Android or Safari? Paste a link &mdash; no install</summary>
       <article class="path ios" id="path-ios" data-name="iPhone / iPad">
-        <div class="ios-block">
-          <p class="ios-h">iPhone: 4 steps, one time</p>
-          <ol class="ios-steps">
-            <li><span class="sn">1</span><button type="button" class="copy-btn ios-copy">Tap here to copy</button></li>
-            <li><span class="sn">2</span><span>Safari <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Add Bookmark to</b> &rsaquo; <b>Save</b></span></li>
-            <li><span class="sn">3</span><span><b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; hold <b>Y2Kify</b> &rsaquo; <b>Edit</b></span></li>
-            <li><span class="sn">4</span><span>Clear address &rsaquo; <b>Paste</b> &rsaquo; <b>Save</b>. Done!</span></li>
-          </ol>
+        <div class="try try-lg" id="try">
+          <p class="try-h">Paste any link <span class="try-new">no install</span></p>
+          <form class="try-form" action="/view/" method="get">
+            <label class="sr" for="try-url">Website address</label>
+            <input id="try-url" name="u" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="paste a website, e.g. wikipedia.org">
+            <button type="submit">Y2Kify it</button>
+          </form>
+          <p class="try-ex">Try <a href="/view/?u=https://en.wikipedia.org/wiki/Year_2000_problem" data-url="https://en.wikipedia.org/wiki/Year_2000_problem">Wikipedia</a>,
+            <a href="/view/?u=https://www.bbc.com/news" data-url="https://www.bbc.com/news">BBC News</a>,
+            or <a href="/view/?u=https://blog.cloudflare.com/" data-url="https://blog.cloudflare.com/">a blog</a>.</p>
+          <p class="try-note">Logins, banks, Google and Instagram will not work through this preview. For those, use the Shortcut or bookmark below so it runs on the real page.</p>
+          <p class="try-err" hidden role="status"></p>
         </div>
-        <p class="ios-note"><b class="k">&middot;&middot;&middot;</b> = Safari's own button at the bottom right of your screen. Use that, not anything on this page.</p>
-        <p class="ios-note">To use it: on any site, <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; <b>Y2Kify</b>. Tap it again to undo.</p>
-        <p class="ios-note small">No <b class="k">&middot;&middot;&middot;</b> button? Your tabs are on the bottom bar: in step 2 hold the book icon &rsaquo; <b>Add Bookmark</b>; in step 3 tap the book icon. Older iPhones: Share &rsaquo; <b>Add Bookmark</b>.</p>
-        <p class="ios-note small">Copy not working? <a href="#" class="show-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
-        <textarea class="codebox" readonly rows="3" aria-label="Bookmark code" hidden></textarea>
-        <p class="ios-note small">Prefer an app? Get the free <b>Userscripts</b> app, then open <a href="/y2kify.user.js">y2kify.com/y2kify.user.js</a> in Safari.</p>
+        <div class="shortcut-block">
+          <p class="ios-h">iPhone Shortcut: works on the real page</p>
+          <p class="ios-note">Faster than the bookmark trick. One-time setup. After that: Safari Share button, then Y2Kify.</p>
+          <p><button type="button" class="copy-btn ios-copy copy-shortcut">Tap to copy the Shortcut code</button>
+          <a class="dl icloud-add" hidden href="#">Add Shortcut</a></p>
+          <ol class="ios-steps wrap">
+            <li><span class="sn">1</span><span>Settings &rsaquo; Shortcuts &rsaquo; Advanced &rsaquo; turn on <b>Allow Running Scripts</b></span></li>
+            <li><span class="sn">2</span><span>Open the <b>Shortcuts</b> app, tap <b>+</b> (top right)</span></li>
+            <li><span class="sn">3</span><span>Search <b>Run JavaScript on Webpage</b> and add it</span></li>
+            <li><span class="sn">4</span><span>In the code box: Select All, delete, <b>Paste</b></span></li>
+            <li><span class="sn">5</span><span>Name it <b>Y2Kify</b>. Tap the name (or the little <b>i</b>) &rsaquo; turn on <b>Show in Share Sheet</b></span></li>
+            <li><span class="sn">6</span><span>Under <b>Receive</b>, leave only <b>Safari webpages</b> on. Tap <b>Done</b>, then <b>Done</b> again</span></li>
+          </ol>
+          <p class="ios-note">To use it: in Safari, tap the Share button, then <b>Y2Kify</b>. The first time, tap <b>Allow</b>. Tap it again to undo.</p>
+          <p class="ios-note small">Copy not working? <a href="#" class="show-shortcut-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
+          <textarea class="codebox shortcut-code" readonly rows="3" aria-label="Shortcut JavaScript" hidden></textarea>
+        </div>
+        <details class="bm-fallback">
+          <summary>Older way: the bookmark (4 steps)</summary>
+          <div class="ios-block">
+            <ol class="ios-steps">
+              <li><span class="sn">1</span><button type="button" class="copy-btn ios-copy">Tap here to copy</button></li>
+              <li><span class="sn">2</span><span>Safari <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Add Bookmark to</b> &rsaquo; <b>Save</b></span></li>
+              <li><span class="sn">3</span><span><b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; hold <b>Y2Kify</b> &rsaquo; <b>Edit</b></span></li>
+              <li><span class="sn">4</span><span>Clear address &rsaquo; <b>Paste</b> &rsaquo; <b>Save</b>. Done!</span></li>
+            </ol>
+          </div>
+          <p class="ios-note"><b class="k">&middot;&middot;&middot;</b> = Safari's own button at the bottom right of your screen. Use that, not anything on this page.</p>
+          <p class="ios-note">To use it: on any site, <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; <b>Y2Kify</b>. Tap it again to undo.</p>
+          <p class="ios-note small">No <b class="k">&middot;&middot;&middot;</b> button? Your tabs are on the bottom bar: in step 2 hold the book icon &rsaquo; <b>Add Bookmark</b>; in step 3 tap the book icon. Older iPhones: Share &rsaquo; <b>Add Bookmark</b>.</p>
+          <p class="ios-note small">Copy not working? <a href="#" class="show-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
+          <textarea class="codebox" readonly rows="3" aria-label="Bookmark code" hidden></textarea>
+          <p class="ios-note small">Prefer an app? Get the free <b>Userscripts</b> app, then open <a href="/y2kify.user.js">y2kify.com/y2kify.user.js</a> in Safari.</p>
+        </details>
       </article>
 
       <article class="path" id="path-safari" data-name="Safari (Mac)">
@@ -204,12 +236,13 @@
   <section id="faq">
     <h2>FAQ</h2>
     <details><summary>Is Y2Kify really free?</summary><p>Yes. The extension, the bookmark and all four themes are free. There's an optional tip jar and a planned $3 theme pack below, on this page only.</p></details>
-    <details><summary>Does it work on iPhone?</summary><p>Yes, through a Safari bookmark (4 taps, one time). There's no App Store app.</p></details>
+    <details><summary>Does it work on iPhone?</summary><p>Yes. The fastest way is the box at the top of this page: paste a web address, no install. To restyle the real page in Safari (including sites the preview cannot load), add the iPhone Shortcut, or the older bookmark. There's no App Store app.</p></details>
     <details><summary>Is it on by default?</summary><p>Yes. Install it and every site is retro. Click the toolbar icon for the big ON/OFF switch.</p></details>
-    <details><summary>Does it see or store the pages I visit?</summary><p>No. It only changes how a page looks inside your own browser. Pages are never proxied, copied or sent anywhere.</p></details>
-    <details id="privacy"><summary>What do you count?</summary><p>Just anonymous totals, so we know if anyone's partying: installs, one &ldquo;active today&rdquo; ping per day from the extension or userscript, bookmark taps, visits to this page and zip downloads. Each is a bare +1 to a public counter (abacus.jasoncameron.dev). No URLs, page titles, names, IDs or cookies, ever. The counter service sees a normal web request, like any site does. Untick &ldquo;Count me anonymously&rdquo; in the extension popup to opt out.</p></details>
+    <details><summary>Does it see or store the pages I visit?</summary><p>The extension, the bookmark and the iPhone Shortcut only change how a page looks inside your own browser. Those never proxy, copy or send the page. The optional <a href="#try">Try any site</a> box is the exception: it loads a preview through our server so we can restyle it. Do not use that box for logins, banks, email, Google or Instagram. We do not keep the page.</p></details>
+    <details id="privacy"><summary>What do you count?</summary><p>Just anonymous totals, so we know if anyone's partying: installs, one &ldquo;active today&rdquo; ping per day from the extension or userscript, bookmark taps, preview views, visits to this page and zip downloads. Each is a bare +1 to a public counter (abacus.jasoncameron.dev). No URLs, page titles, names, IDs or cookies, ever. The counter service sees a normal web request, like any site does. Untick &ldquo;Count me anonymously&rdquo; in the extension popup to opt out.</p></details>
     <details><summary>Does it add ads to other websites?</summary><p>Never. Y2Kify only restyles. The only ad slot lives on this page.</p></details>
-    <details><summary>Which browsers work?</summary><p>Chrome, Edge, Brave, Opera and Firefox as an extension. Safari, iPhone and Android through the bookmark.</p></details>
+    <details><summary>Which browsers work?</summary><p>Chrome, Edge, Brave, Opera and Firefox as an extension. Safari, iPhone and Android through a Shortcut or bookmark. Any phone or computer can also paste a URL into the Try any site box.</p></details>
+    <details><summary>Why didn't the preview work for this site?</summary><p>Some sites (logins, banks, Google, Instagram, and a few news sites) block previews or need a real login. Use the extension, the iPhone Shortcut, or the bookmark on the real page instead &mdash; those run in your browser and do not go through our server.</p></details>
   </section>
 
   <hr class="rainbow">
@@ -218,8 +251,8 @@
     <details class="fold">
     <summary><h2>What it is (and isn't)</h2></summary>
     <ul>
-      <li><b>It's just a skin.</b> Y2Kify changes how the page you are already looking at is <i>displayed</i>, inside your own browser. We never copy, proxy, cache or re-host anyone's website. The real site is still theirs.</li>
-      <li><b>No servers involved.</b> There's no account, and the page you're skinning never goes through us. Your settings are saved in your own browser. The only thing sent anywhere is an anonymous daily +1 count (no URLs, no IDs; <a href="#privacy">details</a>).</li>
+      <li><b>It's just a skin.</b> The extension, bookmark and iPhone Shortcut change how the page you are already looking at is <i>displayed</i>, inside your own browser. They never copy, cache or re-host anyone's website. The real site is still theirs.</li>
+      <li><b>The Try any site box is the one exception.</b> That preview loads a page through our free server so we can restyle it without you installing anything. Do not use it for logins, banks, email, Google or Instagram. We do not keep the page. There is still no account. Your extension settings stay in your own browser. The only other thing sent anywhere is an anonymous daily +1 count (no URLs, no IDs; <a href="#privacy">details</a>).</li>
       <li><b>No ads or buy buttons injected into other sites.</b> Y2Kify only restyles. The only ad slot, tip button and shop live on <i>this</i> page.</li>
       <li><b>Not affiliated with anything you skin.</b> Other sites' names belong to their owners. Our four themes are homages to an era, not copies of any company's product.</li>
       <li><b>On by default, off in one click.</b> The toolbar icon is a big ON/OFF switch. Handy for banking: flip it off, do your thing, flip it back.</li>
@@ -278,7 +311,7 @@
       <span class="b88 b2">No cookies<br>were harmed</span>
       <span class="b88 b3">Hand-coded<br>no frameworks</span>
     </p>
-    <p class="small">&copy; 2026 Y2Kify &middot; made by Hayden &middot; last updated Nov 29, 2026<br>Not affiliated with any website you choose to skin. It's a skin; the real site is still theirs.</p>
+    <p class="small">&copy; 2026 Y2Kify &middot; made by Hayden &middot; last updated Nov 30, 2026<br>Not affiliated with any website you choose to skin. It's a skin; the real site is still theirs.</p>
   </footer>
 </div>
 
@@ -319,6 +352,7 @@
   </div>
 </template>
 
+<script src="try/config.js"></script>
 <script src="bookmarklet-data.js"></script>
 <script src="app.js"></script>
 </body>

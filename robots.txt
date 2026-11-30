@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /view/
 
 Sitemap: https://y2kify.com/sitemap.xml

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="view-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2Kify preview</title>
+<meta name="description" content="Preview a website restyled to look like 1998, right on y2kify.com. No install.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#008080">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="view-page">
+  <header class="view-bar" id="view-bar">
+    <a class="view-logo" href="/#try" title="Back to Y2Kify">Y2Kify</a>
+    <form class="try-form view-form" id="try-form" action="/view/" method="get">
+      <label class="sr" for="try-url">Website address</label>
+      <input id="try-url" name="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="paste a website address">
+      <button type="submit">Go</button>
+    </form>
+    <a class="view-home" href="/#try">try another</a>
+  </header>
+  <p class="view-note">Logins, banks, Google and Instagram will not work through this preview. The real site is still theirs.</p>
+  <p class="view-msg" id="view-msg" hidden></p>
+  <iframe id="view-frame" title="Y2Kify preview" hidden></iframe>
+  <script src="../try/config.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
