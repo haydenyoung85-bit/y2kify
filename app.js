@@ -42,8 +42,10 @@
   const tpl = $('#demo-tpl');
   const before = $('#demo-before');
   const after = $('#demo-after');
-  before.appendChild(tpl.content.cloneNode(true));
-  after.appendChild(tpl.content.cloneNode(true));
+  if (tpl && before && after) {
+    before.appendChild(tpl.content.cloneNode(true));
+    after.appendChild(tpl.content.cloneNode(true));
+  }
   $$('.themebar button').forEach(btn => btn.addEventListener('click', () => {
     after.className = 'demo t-' + btn.dataset.theme;
     $('#demo-label').textContent = btn.textContent;
@@ -80,7 +82,9 @@
     unknown: "Couldn't tell your browser, so here's the bookmark button. It works nearly everywhere."
   };
   const kind = detect();
+  if (kind === 'ios') { document.title = 'Y2Kify'; document.documentElement.classList.add('is-ios'); }
   const cta = $('#cta');
+  if (cta && $('#primary')) {
   const store = CTA[kind] && STORE_URL[CTA[kind][1]];
   if (CTA[kind]) {
     cta.innerHTML = CTA[kind][0] + ' &mdash; it\'s free<small>one click &middot; on by default</small>';
@@ -108,10 +112,12 @@
     primary.innerHTML = '<p>Your browser will ask to add it. Say yes, and every site turns retro.</p>';
   }
 
+  }
+
   /* ---------- bookmarklet buttons ---------- */
   const code = window.Y2K_BOOKMARKLET || '';
   const msg = $('#bm-msg');
-  const say = t => { msg.textContent = t; };
+  const say = t => { if (msg) msg.textContent = t; };
   $$('.bm-link').forEach(a => {
     a.setAttribute('href', code);          // set via DOM so the browser keeps it as a bookmarkable javascript: URL
     a.addEventListener('click', e => {
@@ -124,20 +130,55 @@
     e.preventDefault();
     const box = a.closest('.path').querySelector('.codebox');
     box.hidden = false;
-    box.focus();
-    box.select();
+    box.scrollIntoView({ block: 'center' });
   }));
+  // Leave nothing selected: if text stays selected, Safari's Share/menus act on that
+  // text (a text share sheet with no "Add Bookmark") instead of on the page.
+  const unselect = () => {
+    try { const s = window.getSelection && getSelection(); if (s) s.removeAllRanges(); } catch (e) { /* ignore */ }
+    const a = document.activeElement;
+    if (a && a !== document.body && a.blur) a.blur();
+  };
+  $$('.codebox').forEach(t => t.addEventListener('blur', unselect));
+  // Clipboard only. Never navigator.share: that opens a text share sheet.
+  async function copyCode() {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { /* try the old way */ }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, code.length);
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e) { ok = false; }
+    }
+    unselect();
+    return ok;
+  }
   $$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      const old = btn.textContent;
-      btn.textContent = 'Copied!';
+    const ok = await copyCode();
+    const path = btn.closest('.path');
+    if (ok) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = btn.classList.contains('ios-copy') ? '\u2714 Copied! Now step 2' : 'Copied!';
+      btn.classList.add('copied');
       say('Copied. Now paste it into a bookmark\'s address field (steps above).');
-      setTimeout(() => { btn.textContent = old; }, 2000);
-    } catch (e) {
-      const box = btn.closest('.path').querySelector('.codebox');
-      if (box) { box.hidden = false; box.focus(); box.select(); }
-      say('Your browser blocked auto-copy. Select the code in the box and copy it by hand.');
+      if (!btn.classList.contains('ios-copy')) setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('copied'); }, 2500);
+    } else {
+      const box = path && path.querySelector('.codebox');
+      if (box) box.hidden = false;
+      say('Your phone blocked auto-copy. Press and hold the code box, Select All, Copy.');
+    }
+    // iPhone: park the 4 steps at the very top so they stay readable above Safari's menus and sheets.
+    const block = btn.closest('.ios-block');
+    if (block) {
+      const y = window.scrollY + block.getBoundingClientRect().top - 6;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
   }));
 
@@ -178,5 +219,5 @@
     n = (parseInt(localStorage.getItem('y2k-hits') || '0', 10) || 0) + 1;
     localStorage.setItem('y2k-hits', String(n));
   } catch (e) { /* private mode: static number */ }
-  $('#counter').textContent = String(3141 + n).padStart(6, '0');
+  if ($('#counter')) $('#counter').textContent = String(3141 + n).padStart(6, '0');
 })();

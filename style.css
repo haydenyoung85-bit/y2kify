@@ -352,3 +352,25 @@ details#others > summary { padding: 8px 12px; font-size: 18px; font-weight: bold
 .party { margin: 8px 0 0; font: bold 16px var(--comic); color: var(--navy); }
 .party .counter { font-size: 18px; margin-right: 4px; }
 @media (max-width: 600px) { .logo .new { top: 6px; right: -30px; } }
+
+/* ---- iPhone install block (v4): 4 one-line steps that fit in the top ~330px ---- */
+.ios-block { padding: 6px 8px 8px; background: #fff; border: 3px double var(--navy); }
+.ios-h { margin: 0 0 4px; font: bold 17px/1.2 var(--comic); color: var(--mag); }
+.ios-steps { list-style: none; margin: 0; padding: 0 !important; }
+.ios-steps li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 5px 0; border-top: 1px dashed #bbb;
+  font: 16px/1.25 var(--comic); color: #000; white-space: nowrap; }
+.ios-steps li:first-child { border-top: 0; }
+.ios-steps li > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.sn { flex: none; display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%;
+  background: var(--navy); color: #ff0; font: bold 14px var(--comic); }
+.k { font-weight: 900; letter-spacing: 1px; }
+.ios-copy { flex: 1; padding: 9px 8px !important; font-size: 19px !important; color: #000; background: #ffe14d !important;
+  border: 4px outset #fff3a8 !important; }
+.ios-copy.copied { background: #2c2 !important; color: #fff !important; border-color: #8f8 !important; text-shadow: 1px 1px 0 #060; }
+.ios-note { margin: 6px 0 0; font: 14px/1.35 var(--comic); color: #222; }
+.ios-note.small { font-size: 13px; color: #444; }
+.primary .ios { padding: 0; }
+@media (max-width: 360px) { .ios-steps li { font-size: 14px; gap: 6px; } }
+html.is-ios .gifwrap { display: none; }
+.iphone-page .page { padding-top: 8px; }
+.iphone-page .path { padding: 0; border: 0; }

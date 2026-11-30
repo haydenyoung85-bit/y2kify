@@ -107,18 +107,22 @@
 
     <details id="phones" class="morebox">
       <summary>On iPhone, Android or Safari? Use the bookmark</summary>
-      <article class="path" id="path-ios" data-name="iPhone / iPad">
-        <h3>iPhone &amp; iPad: add the Y2Kify bookmark (4 taps)</h3>
-        <p>Do this in <b>Safari</b>. You only do it once.</p>
-        <ol class="pics">
-          <li><span class="ico" aria-hidden="true">&#128203;</span><span class="txt">Tap <button type="button" class="copy-btn">Copy Y2Kify code</button>. It says "Copied!"</span></li>
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="#06f" stroke-width="2"/></svg></span><span class="txt">Tap the <b>Share</b> button, then <b>Add Bookmark</b>. Name it <b>Y2Kify</b>. Save.</span></li>
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 5h8v14H3zM13 5h8v14h-8z" fill="none" stroke="#06f" stroke-width="2"/></svg></span><span class="txt">Open <b>Bookmarks</b> (the book), tap <b>Edit</b>, tap Y2Kify. Delete the web address and <b>paste</b> the code. Done.</span></li>
-          <li><span class="ico" aria-hidden="true">&#127775;</span><span class="txt">On any site, open Bookmarks and tap <b>Y2Kify</b>. Tap it again to undo.</span></li>
-        </ol>
-        <p class="small copyhelp">Copy button not working? <a href="#" class="show-code">Show the code</a>, press and hold to select all, then copy.</p>
-        <textarea class="codebox" readonly rows="4" aria-label="Bookmark code" hidden></textarea>
-        <p class="small m-hide">This is the one-theme "Homepage lite" look. Chrome and Firefox on iPhone use the same engine as Safari, so use Safari for this.</p>
+      <article class="path ios" id="path-ios" data-name="iPhone / iPad">
+        <div class="ios-block">
+          <p class="ios-h">iPhone: 4 steps, one time</p>
+          <ol class="ios-steps">
+            <li><span class="sn">1</span><button type="button" class="copy-btn ios-copy">Tap here to copy</button></li>
+            <li><span class="sn">2</span><span>Safari <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Add Bookmark to</b> &rsaquo; <b>Save</b></span></li>
+            <li><span class="sn">3</span><span><b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; hold <b>Y2Kify</b> &rsaquo; <b>Edit</b></span></li>
+            <li><span class="sn">4</span><span>Clear address &rsaquo; <b>Paste</b> &rsaquo; <b>Save</b>. Done!</span></li>
+          </ol>
+        </div>
+        <p class="ios-note"><b class="k">&middot;&middot;&middot;</b> = Safari's own button at the bottom right of your screen. Use that, not anything on this page.</p>
+        <p class="ios-note">To use it: on any site, <b class="k">&middot;&middot;&middot;</b> &rsaquo; <b>Bookmarks</b> &rsaquo; <b>Y2Kify</b>. Tap it again to undo.</p>
+        <p class="ios-note small">No <b class="k">&middot;&middot;&middot;</b> button? Your tabs are on the bottom bar: in step 2 hold the book icon &rsaquo; <b>Add Bookmark</b>; in step 3 tap the book icon. Older iPhones: Share &rsaquo; <b>Add Bookmark</b>.</p>
+        <p class="ios-note small">Copy not working? <a href="#" class="show-code">Show the code</a>, then press and hold it &rsaquo; Select All &rsaquo; Copy.</p>
+        <textarea class="codebox" readonly rows="3" aria-label="Bookmark code" hidden></textarea>
+        <p class="ios-note small">Prefer an app? Get the free <b>Userscripts</b> app, then open <a href="/y2kify.user.js">y2kify.com/y2kify.user.js</a> in Safari.</p>
       </article>
 
       <article class="path" id="path-safari" data-name="Safari (Mac)">
