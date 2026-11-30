@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2Kify: Make Any Website Look Like the 90s (Free Browser Extension)</title>
+<meta name="description" content="Y2Kify turns any website into a 1998 homepage: starfield, Comic Sans, hit counter, under construction. Free, one click, on by default. Chrome, Edge, Firefox, Safari and iPhone.">
+<link rel="canonical" href="https://y2kify.com/">
+<meta name="theme-color" content="#008080">
+<meta property="og:site_name" content="Y2Kify">
+<meta property="og:title" content="Y2Kify: make any website look like the 90s">
+<meta property="og:description" content="Free. One click. Reply with a site and we'll retro it. Runs only in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://y2kify.com/">
+<meta property="og:image" content="https://y2kify.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Before and after of a fictional news homepage, NEWSNET 8: modern on the left, 1998 style on the right.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Y2Kify: make any website look like the 90s">
+<meta name="twitter:description" content="Free. One click. Dial-up energy, zero dial-up.">
+<meta name="twitter:image" content="https://y2kify.com/og.png">
+<meta name="twitter:image:alt" content="Before and after of a fictional news homepage, NEWSNET 8.">
+<link rel="icon" href="favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Y2Kify","url":"https://y2kify.com/","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, iOS (Safari bookmarklet), Android","description":"A free browser extension, bookmarklet and userscript that restyles any website to look like a 1998 homepage, locally in your browser.","image":"https://y2kify.com/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Y2Kify really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The extension, bookmarklet and four themes are free. There is an optional tip jar and a planned $3 theme pack on y2kify.com only."}},
+{"@type":"Question","name":"Does Y2Kify work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a Safari bookmark. Tap Copy, add a bookmark, paste the code, and tap it on any page. There is no App Store app."}},
+{"@type":"Question","name":"Is it on by default?","acceptedAnswer":{"@type":"Answer","text":"Yes. After you install the extension, every site is retro. Click the toolbar icon for a big ON/OFF switch."}},
+{"@type":"Question","name":"Does Y2Kify see or store the pages I visit?","acceptedAnswer":{"@type":"Answer","text":"No. It only changes how a page looks inside your own browser. Nothing is proxied, copied, tracked or sent to a server."}},
+{"@type":"Question","name":"Does it add ads to other websites?","acceptedAnswer":{"@type":"Answer","text":"Never. Y2Kify only restyles pages. Any ad slot lives on y2kify.com itself."}},
+{"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome, Edge, Brave, Opera and Firefox as an extension; Safari, iPhone and Android through a bookmarklet."}}
+]}]}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <p class="tiny">~*~ welcome to my homepage ~*~</p>
+    <h1 class="logo" aria-label="Y2Kify"><span class="c1">Y</span><span class="c2">2</span><span class="c3">K</span><span class="c4">i</span><span class="c5">f</span><span class="c6">y</span><span class="new">NEW!</span></h1>
+    <p class="tagline">make any <u>live</u> website look like 1998</p>
+    <div class="ticker" aria-hidden="true"><span>&#9733; free &#9733; runs only in your browser &#9733; works on iPhone &#9733; no cookies were harmed &#9733; please sign my guestbook (it doesn't exist) &#9733; you've got mail &#9733; best viewed in Netscape &#9733;</span></div>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#steps">3 steps</a> | <a href="#demo">Demo</a> | <a href="#install">Install</a> | <a href="#faq">FAQ</a> | <a href="#support">Support</a>
+    </nav>
+  </header>
+
+  <section class="lede hero">
+    <p class="hook">Remember dial-up? Your AIM away message? Your MySpace Top 8? Cool. Now make <i>every</i> website look like that.</p>
+    <p><a id="cta" class="mega" href="#install">Add to Chrome &mdash; it's free<small>one click &middot; on by default</small></a></p>
+    <p id="cta-sub" class="small">Works on Chrome, Edge, Firefox, Safari and iPhone. No account. No dial tone.</p>
+    <figure class="gifwrap">
+      <img src="y2kify-demo.gif" width="480" height="300" alt="Silent 6-second animation: click add, open a modern news site, and it turns into a starry 1998 homepage with a visitor counter.">
+      <figcaption>Install, open a site, it's 1998. (Silent GIF.)</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="steps">
+    <h2>3 steps. That's it.</h2>
+    <ol class="steps">
+      <li>
+        <svg viewBox="0 0 120 80" role="img" aria-label="A browser toolbar with a yellow Y2Kify button being clicked"><rect width="120" height="80" fill="#dcdcdc" stroke="#000"/><rect x="8" y="10" width="72" height="14" rx="7" fill="#fff" stroke="#888"/><rect x="86" y="9" width="28" height="16" fill="#fc0" stroke="#000"/><text x="89" y="21" font-family="Comic Sans MS, cursive" font-size="9" font-weight="bold" fill="#c00">Y2K</text><path d="M104 34l0 18 5-4 4 9 4-2-4-9 6-1z" fill="#fff" stroke="#000"/><text x="8" y="66" font-family="Comic Sans MS, cursive" font-size="11" fill="#000080">Add to browser?</text></svg>
+        <h3><span class="n">1</span> Add it</h3>
+        <p class="s1">Hit the big button up top and say yes when your browser asks.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 80" role="img" aria-label="Any modern website in a browser window"><rect width="120" height="80" fill="#dcdcdc" stroke="#000"/><rect x="6" y="6" width="108" height="68" fill="#fff" stroke="#888"/><rect x="12" y="12" width="40" height="8" fill="#d90429"/><rect x="12" y="28" width="62" height="6" fill="#222"/><rect x="12" y="38" width="50" height="6" fill="#222"/><rect x="12" y="50" width="44" height="18" rx="4" fill="#ff4f9a"/><rect x="82" y="28" width="26" height="40" rx="3" fill="#eee"/></svg>
+        <h3><span class="n">2</span> Open any site</h3>
+        <p>Any site. Yes, that one too. No setup, no settings.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 80" role="img" aria-label="The same website, now a starry 1998 page"><rect width="120" height="80" fill="#000033" stroke="#000"/><g fill="#fff"><circle cx="10" cy="14" r="1"/><circle cx="40" cy="8" r="1"/><circle cx="96" cy="20" r="1"/><circle cx="70" cy="64" r="1"/><circle cx="14" cy="60" r="1"/></g><rect y="22" width="120" height="3" fill="#f0f"/><text x="8" y="17" font-family="Comic Sans MS, cursive" font-size="12" font-weight="bold" fill="#f6f">* NEWSNET *</text><text x="8" y="42" font-family="Comic Sans MS, cursive" font-size="9" fill="#ff9">Welcome to 1998!</text><rect x="8" y="50" width="44" height="14" fill="#000" stroke="#888"/><text x="11" y="61" font-family="monospace" font-size="9" fill="#0f0">003142</text><path d="M0 80l8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8" fill="none" stroke="#fc0" stroke-width="3"/></svg>
+        <h3><span class="n">3</span> Welcome to 1998</h3>
+        <p>Starfield, Comic Sans, a hit counter. Tap the toolbar icon for the big ON/OFF button.</p>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="demo">
+    <h2>Before &amp; After</h2>
+    <p>This is <b>NEWSNET 8</b>, a news site we made up for this demo (every headline is invented). Left is a modern page. Right is the same page after Y2Kify. Pick a theme:</p>
+    <div class="themebar" role="group" aria-label="Demo theme">
+      <button type="button" data-theme="homepage98" aria-pressed="true">Homepage '98</button>
+      <button type="button" data-theme="gray98" aria-pressed="false">Gray Box 98</button>
+      <button type="button" data-theme="news97" aria-pressed="false">Newsprint '97</button>
+      <button type="button" data-theme="friend05" aria-pressed="false">Friendspace 2005</button>
+    </div>
+    <div class="demos">
+      <figure>
+        <figcaption>BEFORE (flat, modern, 2026)</figcaption>
+        <div class="demo modern" id="demo-before"></div>
+      </figure>
+      <figure>
+        <figcaption>AFTER (<span id="demo-label">Homepage '98</span>)</figcaption>
+        <div class="demo t-homepage98" id="demo-after"></div>
+      </figure>
+    </div>
+    <noscript><p class="note">The live demo needs JavaScript. The install steps below do not.</p></noscript>
+    <p class="note">The real thing works on the sites you actually visit, live. This demo is an original mock-up, not a copy of any real site.</p>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="install">
+    <h2>Get it</h2>
+    <p id="detected" class="detected">Not sure which browser you have? Pick yours below.</p>
+    <div id="primary" class="primary" aria-live="polite"></div>
+
+    <details id="others">
+      <summary>Other ways to install</summary>
+
+      <article class="path" id="path-chromium" data-name="Chrome / Edge / Brave / Opera">
+        <h3>Chrome, Edge, Brave, Opera: install it yourself</h3>
+        <p class="honest"><b>Heads-up:</b> the Chrome Web Store listing isn't live yet. Until it is, this takes about a minute.</p>
+        <ol>
+          <li><a href="downloads/y2kify-extension.zip" download>Download y2kify-extension.zip</a> and unzip it.</li>
+          <li>Open your extensions page: <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>, Opera: <code>opera://extensions</code>).</li>
+          <li>Switch on <b>Developer mode</b> (top right), click <b>Load unpacked</b>, and choose the unzipped <code>y2kify-extension</code> folder.</li>
+          <li>Pin the Y2Kify icon. Every site is retro right away; the icon is your ON/OFF switch.</li>
+        </ol>
+      </article>
+
+      <article class="path" id="path-firefox" data-name="Firefox">
+        <h3>Firefox: temporary add-on</h3>
+        <p class="honest"><b>Heads-up:</b> the addons.mozilla.org listing isn't live yet. Until then, load it temporarily (it goes away when Firefox restarts):</p>
+        <ol>
+          <li><a href="downloads/y2kify-extension.zip" download>Download y2kify-extension.zip</a> and unzip it.</li>
+          <li>Type <code>about:debugging#/runtime/this-firefox</code> in the address bar, click <b>Load Temporary Add-on...</b>, and pick <code>manifest.json</code> from the folder.</li>
+          <li>If Firefox says Y2Kify has no site access: <code>about:addons</code> &rarr; Y2Kify &rarr; Permissions &rarr; allow all websites.</li>
+        </ol>
+        <p class="small">Want something that survives a restart? Use the bookmarklet or the userscript below.</p>
+      </article>
+
+      <article class="path" id="path-userscript" data-name="Userscript">
+        <h3>Userscript (Tampermonkey, Violentmonkey, the iOS Userscripts app)</h3>
+        <p>One file, all four themes, on by default on every site, with a small on-page toggle.</p>
+        <p><a class="dl" href="y2kify.user.js">Install y2kify.user.js</a></p>
+        <p class="small">On iPhone: install the free Userscripts app from the App Store, enable it in Settings &rarr; Safari &rarr; Extensions, then open the file above in Safari.</p>
+      </article>
+
+      <article class="path" id="path-bookmarklet" data-name="Bookmarklet">
+        <h3>Bookmark button (works on any desktop browser)</h3>
+        <p>Drag this to your bookmarks bar. Click it on any page; click again to undo.</p>
+        <p><a class="gif-btn bm-link" href="#" title="Drag me to your bookmarks bar">Y2Kify<br><small>drag me up there</small></a>
+        <button type="button" class="copy-btn">Copy code</button></p>
+      </article>
+    </details>
+
+    <details id="phones" class="morebox">
+      <summary>On iPhone, Android or Safari? Use the bookmark</summary>
+      <article class="path" id="path-ios" data-name="iPhone / iPad">
+        <h3>iPhone &amp; iPad: add the Y2Kify bookmark (4 taps)</h3>
+        <p>Do this in <b>Safari</b>. You only do it once.</p>
+        <ol class="pics">
+          <li><span class="ico" aria-hidden="true">&#128203;</span> Tap <button type="button" class="copy-btn">Copy Y2Kify code</button>. It says "Copied!"</li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="#06f" stroke-width="2"/></svg></span> Tap the <b>Share</b> button, then <b>Add Bookmark</b>. Name it <b>Y2Kify</b>. Save.</li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 5h8v14H3zM13 5h8v14h-8z" fill="none" stroke="#06f" stroke-width="2"/></svg></span> Open <b>Bookmarks</b> (the book), tap <b>Edit</b>, tap Y2Kify. Delete the web address and <b>paste</b> the code. Done.</li>
+          <li><span class="ico" aria-hidden="true">&#127775;</span> On any site, open Bookmarks and tap <b>Y2Kify</b>. Tap it again to undo.</li>
+        </ol>
+        <p class="small copyhelp">Copy button not working? <a href="#" class="show-code">Show the code</a>, press and hold to select all, then copy.</p>
+        <textarea class="codebox" readonly rows="4" aria-label="Bookmark code" hidden></textarea>
+        <p class="small">This is the one-theme "Homepage lite" look. Chrome and Firefox on iPhone use the same engine as Safari, so use Safari for this.</p>
+      </article>
+
+      <article class="path" id="path-safari" data-name="Safari (Mac)">
+        <h3>Safari on Mac: add the Y2Kify bookmark</h3>
+        <ol class="pics">
+          <li><span class="ico" aria-hidden="true">&#128214;</span> Show your bookmarks bar: <b>View &rarr; Show Favorites Bar</b>.</li>
+          <li><span class="ico" aria-hidden="true">&#9995;</span> <b>Drag this button</b> up onto the bar:<br><a class="gif-btn bm-link" href="#" title="Drag me to your bookmarks bar">Y2Kify<br><small>drag me up there</small></a></li>
+          <li><span class="ico" aria-hidden="true">&#127775;</span> Open any site and click <b>Y2Kify</b>. Click again to undo.</li>
+        </ol>
+      </article>
+
+      <article class="path" id="path-android" data-name="Android">
+        <h3>Android: add the Y2Kify bookmark</h3>
+        <ol class="pics">
+          <li><span class="ico" aria-hidden="true">&#128203;</span> In Chrome, tap <button type="button" class="copy-btn">Copy Y2Kify code</button>.</li>
+          <li><span class="ico" aria-hidden="true">&#9733;</span> Bookmark any page (&#8942; menu, star), open Bookmarks, long-press it, choose <b>Edit</b>.</li>
+          <li><span class="ico" aria-hidden="true">&#9998;</span> Name it <b>Y2Kify</b>, paste the code where the web address goes, save.</li>
+          <li><span class="ico" aria-hidden="true">&#127775;</span> On a site, type <b>Y2Kify</b> in the address bar and tap the bookmark.</li>
+        </ol>
+      </article>
+    </details>
+
+    <p class="downloads">Downloads: <a href="downloads/y2kify-extension.zip" download>y2kify-extension.zip</a> &middot; <a href="y2kify.user.js">y2kify.user.js</a></p>
+    <p class="msg" id="bm-msg" role="status"></p>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details open><summary>Is Y2Kify really free?</summary><p>Yes. The extension, the bookmark and all four themes are free. There's an optional tip jar and a planned $3 theme pack below, on this page only.</p></details>
+    <details open><summary>Does it work on iPhone?</summary><p>Yes, through a Safari bookmark (4 taps, one time). There's no App Store app.</p></details>
+    <details open><summary>Is it on by default?</summary><p>Yes. Install it and every site is retro. Click the toolbar icon for the big ON/OFF switch.</p></details>
+    <details open><summary>Does it see or store the pages I visit?</summary><p>No. It only changes how a page looks inside your own browser. Nothing is proxied, copied, tracked or sent to a server.</p></details>
+    <details open><summary>Does it add ads to other websites?</summary><p>Never. Y2Kify only restyles. The only ad slot lives on this page.</p></details>
+    <details open><summary>Which browsers work?</summary><p>Chrome, Edge, Brave, Opera and Firefox as an extension. Safari, iPhone and Android through the bookmark.</p></details>
+    <p class="small">More: <a href="make-any-website-look-like-the-90s/">make any website look like the 90s</a> &middot; <a href="retro-website-filter/">retro website filter</a> &middot; <a href="y2k-browser-theme/">Y2K browser theme</a> &middot; <a href="old-internet-extension/">old internet extension</a></p>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="how">
+    <h2>What it is (and isn't)</h2>
+    <ul>
+      <li><b>It's just a skin.</b> Y2Kify changes how the page you are already looking at is <i>displayed</i>, inside your own browser. We never copy, proxy, cache or re-host anyone's website. The real site is still theirs.</li>
+      <li><b>No servers involved.</b> There's no account, no tracking, and the page you're skinning never goes through us. Your settings (theme, which sites) are saved in your own browser.</li>
+      <li><b>No ads or buy buttons injected into other sites.</b> Y2Kify only restyles. The only ad slot, tip button and shop live on <i>this</i> page.</li>
+      <li><b>Not affiliated with anything you skin.</b> Other sites' names belong to their owners. Our four themes are homages to an era, not copies of any company's product.</li>
+      <li><b>On by default, off in one click.</b> The toolbar icon is a big ON/OFF switch. Handy for banking: flip it off, do your thing, flip it back.</li>
+    </ul>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="share">
+    <h2>Screenshot Corner</h2>
+    <p>The best part is the screenshot. Retro a site you love, screenshot it, show a friend. Or reply to us on X with a site and we'll retro it for you.</p>
+    <p class="btnrow">
+      <a class="share" data-net="x" href="https://x.com/intent/post?text=I%20made%20a%20modern%20website%20look%20like%201998%20with%20Y2Kify.%20Free%2C%20runs%20only%20in%20your%20browser.&url=https%3A%2F%2Fy2kify.com" target="_blank" rel="noopener">Share on X</a>
+      <a class="share" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fy2kify.com" target="_blank" rel="noopener">Share on Facebook</a>
+      <a class="share" href="https://www.reddit.com/submit?url=https%3A%2F%2Fy2kify.com&title=Y2Kify%3A%20make%20any%20website%20look%20like%201998%20(free%2C%20browser-only)" target="_blank" rel="noopener">Share on Reddit</a>
+    </p>
+    <p class="small">These links only open those sites when you click them; this page loads nothing from them.</p>
+  </section>
+
+  <hr class="rainbow">
+
+  <section id="support">
+    <h2>Keep the lights on</h2>
+    <p>Y2Kify is free and always will be. If you want to help:</p>
+    <div class="shop">
+      <div class="box">
+        <h3>Premium theme pack</h3>
+        <p class="price">$3 <small>one time</small></p>
+        <p>Unlock 4 extra themes for $3. Planned set: <i>Neon Arcade '99</i>, <i>Cyber Cafe 2000</i>, <i>Webring Wallpaper</i>, <i>Dial-Up Diner</i>. One payment, no subscription.</p>
+        <p><a class="dl pay" id="premium" href="PAYMENT_LINK_PLACEHOLDER">Unlock 4 extra themes - $3</a></p>
+        <p class="small">Placeholder: checkout isn't open yet.</p>
+      </div>
+      <div class="box">
+        <h3>Tip jar</h3>
+        <p>Like it? Buy the developer a (virtual) soda. No perks, just thanks.</p>
+        <p><a class="dl tip" id="tip" href="TIP_LINK_PLACEHOLDER">Leave a tip</a></p>
+        <p class="small">Placeholder: tip link isn't set up yet.</p>
+      </div>
+    </div>
+
+    <div class="adwrap">
+      <p class="adlabel">ADVERTISEMENT (demo slot)</p>
+      <div class="adslot" role="complementary" aria-label="Demo ad slot">
+        <span>DEMO AD SLOT<br><small>placeholder for a Carbon Ads / AdSense unit &middot; 728&times;90 on desktop, 300&times;250 on phones</small></span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rainbow">
+
+  <footer class="foot">
+    <p class="small"><a href="make-any-website-look-like-the-90s/">Make any website look like the 90s</a> &middot; <a href="retro-website-filter/">Retro website filter</a> &middot; <a href="y2k-browser-theme/">Y2K browser theme</a> &middot; <a href="old-internet-extension/">Old internet extension</a></p>
+    <p class="construction">&#128679; THIS PAGE IS ALWAYS UNDER CONSTRUCTION &#128679;</p>
+    <p>You are visitor number <span class="counter" id="counter">000000</span><br><small>(counted in your own browser, honest)</small></p>
+    <p class="badges">
+      <span class="b88">Best viewed at<br>800 x 600</span>
+      <span class="b88 b2">No cookies<br>were harmed</span>
+      <span class="b88 b3">Hand-coded<br>no frameworks</span>
+    </p>
+    <p class="small">&copy; 2026 Y2Kify &middot; made by Hayden &middot; last updated Nov 29, 2026<br>Not affiliated with any website you choose to skin. It's a skin; the real site is still theirs.</p>
+  </footer>
+</div>
+
+<template id="demo-tpl">
+  <div class="np">
+    <header class="np-head">
+      <div class="np-logo">NEWSNET 8</div>
+      <nav class="np-nav"><a href="#demo">Top</a><a href="#demo">Sports</a><a href="#demo">Weather</a><a href="#demo">Video</a></nav>
+      <div class="np-search"><input type="text" placeholder="Search" aria-label="Search (demo)"><button type="button">Go</button></div>
+    </header>
+    <div class="np-main">
+      <article class="np-lead">
+        <h3>Local Man Teaches Toaster To Read; Toaster Reviews Local Man</h3>
+        <p class="meta">By Staff Writer &middot; 4 min read &middot; 1,204 comments</p>
+        <div class="np-img" role="img" aria-label="Illustration of a toaster holding a book"></div>
+        <p>Experts are calling it "a major step for breakfast technology." The toaster's first review was described as "warm, but fair." (All stories on this page are invented.)</p>
+        <h4>Also in the news</h4>
+        <ul>
+          <li><a href="#demo">City council approves 40th debate about a bench</a></li>
+          <li><a href="#demo">Weather: sunny, with a chance of nostalgia</a></li>
+          <li><a href="#demo">Local owls issue statement; statement is "hoo"</a></li>
+        </ul>
+      </article>
+      <aside class="np-side">
+        <h4>SPORTSCRAWL Scores</h4>
+        <table>
+          <tr><th>Team</th><th>Score</th></tr>
+          <tr><td>Owls</td><td>3</td></tr>
+          <tr><td>Bats</td><td>2</td></tr>
+          <tr><td>Moths</td><td>7</td></tr>
+        </table>
+        <h4>Trending</h4>
+        <ol><li>Is it a sandwich?</li><li>Bench debate, part 40</li><li>Toaster apology</li></ol>
+        <button type="button">Subscribe - 50% off!</button>
+      </aside>
+    </div>
+    <footer class="np-foot">&copy; NEWSNET 8 (fictional). Skin demo only.</footer>
+  </div>
+</template>
+
+<script src="bookmarklet-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

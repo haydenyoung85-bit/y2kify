@@ -1,0 +1,125 @@
+/* Y2Kify landing page script. Plain JS, no dependencies, no network calls.
+ * Does four things: builds the before/after demo, labels the big install button
+ * and picks the install path for your browser, wires up the bookmarklet buttons, and runs the hit counter. */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- before / after demo ---------- */
+  const tpl = $('#demo-tpl');
+  const before = $('#demo-before');
+  const after = $('#demo-after');
+  before.appendChild(tpl.content.cloneNode(true));
+  after.appendChild(tpl.content.cloneNode(true));
+  $$('.themebar button').forEach(btn => btn.addEventListener('click', () => {
+    after.className = 'demo t-' + btn.dataset.theme;
+    $('#demo-label').textContent = btn.textContent;
+    $$('.themebar button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+
+  /* ---------- which browser is this? ---------- */
+  function detect() {
+    const ua = navigator.userAgent || '';
+    const uad = navigator.userAgentData;
+    const brands = uad && uad.brands ? uad.brands.map(b => b.brand).join(' ') : '';
+    const ipadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    // Every iOS/iPadOS browser is WebKit underneath, so they all get the Safari path.
+    if (/iPhone|iPad|iPod/.test(ua) || ipadOS) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    if (/Firefox\//.test(ua)) return 'firefox';
+    if (/Chrome\/|Chromium\//.test(ua) || /Chromium|Chrome|Edge|Opera|Brave/i.test(brands)) return 'chromium';
+    if (/Safari\//.test(ua)) return 'safari';
+    return 'unknown';
+  }
+  // Fill these in once the store listings are live; the big button then goes straight there.
+  const STORE_URL = { chrome: '', edge: '', firefox: '' };
+  const isEdge = /\bEdg(e|A|iOS)?\//.test(navigator.userAgent || '');
+  const CTA = {
+    chromium: isEdge ? ['Add to Edge', 'edge'] : ['Add to Chrome', 'chrome'],
+    firefox: ['Add to Firefox', 'firefox']
+  };
+  const LABEL = {
+    chromium: "Looks like you're on a Chrome-style browser.",
+    firefox: "Looks like you're on Firefox.",
+    safari: "Looks like you're on Safari. Safari gets a one-time bookmark.",
+    ios: "Looks like you're on an iPhone or iPad. You get a one-time bookmark (4 taps).",
+    android: "Looks like you're on Android. You get a one-time bookmark.",
+    unknown: "Couldn't tell your browser, so here's the bookmark button. It works nearly everywhere."
+  };
+  const kind = detect();
+  const cta = $('#cta');
+  const store = CTA[kind] && STORE_URL[CTA[kind][1]];
+  if (CTA[kind]) {
+    cta.innerHTML = CTA[kind][0] + ' &mdash; it\'s free<small>one click &middot; on by default</small>';
+    if (store) { cta.href = store; cta.rel = 'noopener'; }
+  } else {
+    cta.innerHTML = 'Get the Y2Kify bookmark &mdash; it\'s free<small>takes about 30 seconds</small>';
+    const s1 = $('.s1'); if (s1) s1.textContent = 'Hit the big button up top and follow the picture steps. One time only.';
+    $('#cta-sub').textContent = 'Safari and phones use a bookmark instead of an extension. Pictures below.';
+  }
+  const primaryId = { safari: 'path-safari', ios: 'path-ios', android: 'path-android', unknown: 'path-bookmarklet' }[kind];
+  const primary = $('#primary');
+  $('#detected').textContent = LABEL[kind];
+  if (primaryId) {
+    const copy = document.getElementById(primaryId).cloneNode(true);
+    copy.removeAttribute('id');
+    primary.append(copy);
+  } else if (!store) {
+    // Desktop Chrome/Edge/Firefox before the store listing exists.
+    const o = $('#others');
+    primary.innerHTML = '<p><b>The store listing is still being set up,</b> so for now it\'s a quick manual add (about a minute).</p>' +
+      '<p class="btnrow"><a class="dl" href="downloads/y2kify-extension.zip" download>Download Y2Kify</a> <a class="dl" href="#others" id="show-steps">Show me the steps</a></p>';
+    $('#show-steps').addEventListener('click', () => { o.open = true; const t = document.getElementById(kind === 'firefox' ? 'path-firefox' : 'path-chromium'); if (t) t.classList.add('flash'); });
+    cta.addEventListener('click', () => { o.open = true; });
+  } else {
+    primary.innerHTML = '<p>Your browser will ask to add it. Say yes, and every site turns retro.</p>';
+  }
+
+  /* ---------- bookmarklet buttons ---------- */
+  const code = window.Y2K_BOOKMARKLET || '';
+  const msg = $('#bm-msg');
+  const say = t => { msg.textContent = t; };
+  $$('.bm-link').forEach(a => {
+    a.setAttribute('href', code);          // set via DOM so the browser keeps it as a bookmarkable javascript: URL
+    a.addEventListener('click', e => {
+      e.preventDefault();                   // don't run it on this page by accident
+      say('Drag that button to your bookmarks bar (on a phone, use the copy steps instead).');
+    });
+  });
+  $$('.codebox').forEach(t => { t.value = code; });
+  $$('.show-code').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const box = a.closest('.path').querySelector('.codebox');
+    box.hidden = false;
+    box.focus();
+    box.select();
+  }));
+  $$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      say('Copied. Now paste it into a bookmark\'s address field (steps above).');
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    } catch (e) {
+      const box = btn.closest('.path').querySelector('.codebox');
+      if (box) { box.hidden = false; box.focus(); box.select(); }
+      say('Your browser blocked auto-copy. Select the code in the box and copy it by hand.');
+    }
+  }));
+
+  /* ---------- placeholder purchase links ---------- */
+  $$('a[href$="PLACEHOLDER"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    say('This button is a placeholder. Checkout and tips are not open yet.');
+  }));
+
+  /* ---------- hit counter (local to your browser) ---------- */
+  let n = 1;
+  try {
+    n = (parseInt(localStorage.getItem('y2k-hits') || '0', 10) || 0) + 1;
+    localStorage.setItem('y2k-hits', String(n));
+  } catch (e) { /* private mode: static number */ }
+  $('#counter').textContent = String(3141 + n).padStart(6, '0');
+})();
