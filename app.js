@@ -6,6 +6,38 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
+  /* ---------- switches ---------- */
+  // Flip to true to show the live "partying like it's 2003" counter under the big button.
+  const SHOW_PUBLIC_COUNTER = false;
+
+  /* ---------- anonymous counts (no cookies, no IDs, no URLs) ---------- */
+  // Each event adds 1 to a public counter at abacus.jasoncameron.dev. Nothing about
+  // you is stored or sent: no cookie, no ID, no referrer, no page address.
+  const COUNTER = 'https://abacus.jasoncameron.dev/';
+  const NS = 'y2kify-live';
+  const day = (() => {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  })();
+  const count = key => {
+    try {
+      fetch(COUNTER + 'hit/' + NS + '/' + key, { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+    } catch (e) { /* offline or blocked: fine */ }
+  };
+  const once = (flag, fn) => {
+    try { if (sessionStorage.getItem(flag)) return; sessionStorage.setItem(flag, '1'); } catch (e) { /* private mode */ }
+    fn();
+  };
+  const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
+  if (!local) once('y2k-visit', () => { count('visits'); count('visits-' + day); });
+  document.addEventListener('click', e => {
+    if (local) return;
+    const a = e.target.closest && e.target.closest('a[href$=".zip"]');
+    if (a) { count('downloads'); count('downloads-' + day); }
+    const c = e.target.closest && e.target.closest('.copy-btn, .bm-link');
+    if (c) once('y2k-bmcopy', () => count('bm-copies'));
+  }, true);
+
   /* ---------- before / after demo ---------- */
   const tpl = $('#demo-tpl');
   const before = $('#demo-before');
@@ -114,6 +146,31 @@
     e.preventDefault();
     say('This button is a placeholder. Checkout and tips are not open yet.');
   }));
+
+  /* ---------- folds: open on desktop, tucked away on phones ---------- */
+  if (window.matchMedia && matchMedia('(min-width: 761px)').matches) {
+    $$('details[data-desktop-open]').forEach(d => { d.open = true; });
+  }
+  // nav links into a closed fold open it
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    const d = t && t.querySelector('details.fold');
+    if (d) d.open = true;
+  }));
+
+  /* ---------- public live counter (hidden until SHOW_PUBLIC_COUNTER) ---------- */
+  const party = $('#party');
+  if (party && SHOW_PUBLIC_COUNTER) {
+    const keys = ['dau-ext-', 'dau-userscript-', 'bm-taps-'].map(k => k + day);
+    Promise.all(keys.map(k => fetch(COUNTER + 'get/' + NS + '/' + k, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(r => (r.ok ? r.json() : { value: 0 })).then(j => Math.max(0, j.value || 0)).catch(() => 0)))
+      .then(vals => {
+        const n = vals.reduce((a, b) => a + b, 0);
+        if (n < 1) return;
+        $('#party-n').textContent = n.toLocaleString('en-US');
+        party.hidden = false;
+      });
+  }
 
   /* ---------- hit counter (local to your browser) ---------- */
   let n = 1;

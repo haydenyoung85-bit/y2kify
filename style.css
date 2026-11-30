@@ -250,3 +250,105 @@ details#others > summary { padding: 8px 12px; font-size: 18px; font-weight: bold
 .sub-page .cta { text-align: center; margin: 18px 0; }
 @media (max-width: 600px) { .mega { font-size: 26px; padding: 14px 10px; } .hook { font-size: 18px; } .sub-page h1 { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .ticker span { padding-right: 0; } }
+
+/* ---- compact layout (v3): folds, tighter spacing, phone-first sizing ---- */
+.fold { margin: 0; }
+.fold > summary { cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { display: inline; }
+.fold > summary h2 small { font-size: 15px; color: var(--mag); text-shadow: none; }
+.fold > summary::after { content: " [+]"; font: bold 16px var(--comic); color: var(--mag); }
+.fold[open] > summary::after { content: " [-]"; }
+.rainbow { margin: 16px 0; }
+.gifwrap { max-width: 420px; }
+#faq details { margin: 5px 0; }
+#install h2 { margin-bottom: 2px; }
+.downloads { margin: 6px 0 0; font-size: 15px; }
+.logo .new { right: -44px; }
+
+@media (max-width: 600px) {
+  body { padding: 4px 3px 16px; }
+  .page { padding: 8px 9px 12px; box-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
+  .tiny { font-size: 12px; }
+  .logo { font-size: 50px; letter-spacing: -2px; text-shadow: 2px 2px 0 #000; }
+  .logo .new { top: -6px; right: -34px; font-size: 10px; padding: 0 3px; }
+  .tagline { margin: 0 0 6px; font-size: 17px; }
+  .ticker { font-size: 12px; line-height: 18px; }
+  .topnav { margin-top: 6px; padding: 2px; font-size: 14px; }
+  .topnav a { padding: 0 3px; }
+  .rainbow { margin: 10px 0; height: 4px; }
+  h2 { font-size: 21px; margin-bottom: 4px; }
+  h3 { font-size: 17px; }
+  .lede { font-size: 16px; }
+  .hook { margin: 6px auto 10px; font-size: 16px; line-height: 1.35; }
+  .mega { font-size: 22px; padding: 12px 8px; border-width: 4px; }
+  .mega small { font-size: 13px; margin-top: 4px; }
+  .lede p { margin: 6px 0; }
+  .gifwrap { max-width: 270px; margin-top: 8px; }
+  .gifwrap figcaption { display: none; }
+  .primary { margin: 6px 0 8px; padding: 8px 10px; }
+  .primary h3 { font-size: 16px; }
+  .pics li { margin: 6px 0; gap: 8px; font-size: 15px; line-height: 1.35; }
+  .ico { width: 32px; height: 32px; font-size: 18px; }
+  .ico svg { width: 20px; height: 20px; }
+  .path { padding: 8px 10px; }
+  details#others > summary, .morebox > summary, #faq summary { padding: 6px 10px; font-size: 15px; }
+  #faq details p { padding: 6px 10px; font-size: 15px; }
+  .steps { gap: 6px; margin-top: 4px; }
+  .steps li { grid-template-columns: 64px 1fr; gap: 2px 8px; padding: 6px; }
+  .steps svg { max-width: 64px; margin: 0; }
+  .steps h3 { margin: 0; font-size: 16px; }
+  .steps p { font-size: 14px; line-height: 1.3; }
+  .n { width: 1.4em; height: 1.4em; line-height: 1.4em; }
+  .fold > summary h2 small { display: block; font-size: 13px; }
+  #how li { margin: 5px 0; font-size: 15px; }
+  #how ul { padding-left: 18px; }
+  #share p { margin: 6px 0; font-size: 15px; }
+  #share .btnrow { gap: 6px; margin: 6px 0; }
+  .share { padding: 4px 8px; font-size: 13px; }
+  #support > p { margin: 4px 0 8px; font-size: 15px; }
+  .shop { gap: 8px; }
+  .shop .box { padding: 6px 10px; }
+  .shop .box p { margin: 4px 0; font-size: 15px; }
+  .price { font-size: 24px; }
+  .adwrap { margin-top: 10px; }
+  .adslot { width: 320px; height: 100px; padding: 6px; font-size: 12px; }
+  .foot p { margin: 6px 0; }
+  .construction { font-size: 13px; padding: 4px; }
+  .counter { font-size: 17px; letter-spacing: 3px; }
+  .b88 { width: 76px; font-size: 9px; }
+  .demos { gap: 8px; }
+}
+.pics li .txt { flex: 1; min-width: 0; }
+@media (max-width: 600px) {
+  .m-hide, #cta-sub { display: none; }
+  .gifwrap { max-width: 230px; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .steps li { display: block; text-align: center; padding: 4px; }
+  .steps svg { max-width: 100%; margin: 0 auto 2px; }
+  .steps h3 { font-size: 13px; line-height: 1.2; }
+  .steps p { display: none; }
+  #steps h2 { font-size: 18px; }
+  #faq details { margin: 3px 0; }
+  details#others > summary, .morebox > summary, #faq summary { padding: 4px 8px; font-size: 14px; }
+  .morebox, details#others { margin: 6px 0; }
+  .shop .box h3 { font-size: 16px; margin: 0; }
+  .shop .box .price { display: inline; font-size: 18px; }
+  .shop .box p.price + p { margin-top: 2px; }
+  .badges { gap: 4px; }
+  .foot .small { font-size: 12px; }
+  .hook { font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .fold > summary h2 small { display: inline; font-size: 12px; }
+  .steps svg { max-width: 84px; }
+  .shop { grid-template-columns: 1fr 1fr; }
+  .shop .box { display: flex; flex-direction: column; }
+  .shop .box p:last-child { margin-top: auto; }
+  .shop .dl { font-size: 13px; padding: 4px 6px; }
+  .shop .box p { font-size: 14px; line-height: 1.3; }
+  #support > p { display: none; }
+}
+.party { margin: 8px 0 0; font: bold 16px var(--comic); color: var(--navy); }
+.party .counter { font-size: 18px; margin-right: 4px; }
+@media (max-width: 600px) { .logo .new { top: 6px; right: -30px; } }

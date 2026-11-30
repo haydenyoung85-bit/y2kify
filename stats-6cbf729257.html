@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Y2Kify stats (private)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .stat { padding: 8px; background: #fff; border: 3px ridge #c0c0c0; text-align: center; }
+  .stat b { display: block; font: bold 30px "Courier New", monospace; color: #0f0; background: #000; border: 2px inset #888; padding: 2px 0; }
+  .stat span { display: block; margin-top: 4px; font: 13px/1.25 var(--comic); color: var(--navy); }
+  .stat.big { grid-column: span 2; }
+  .stat.big b { font-size: 44px; }
+  table.hist { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  table.hist th, table.hist td { border: 1px solid #999; padding: 3px 5px; text-align: right; }
+  table.hist th:first-child, table.hist td:first-child { text-align: left; }
+  #upd { font: 13px var(--comic); color: #555; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h2>Y2Kify stats <small style="font-size:14px;color:#c0c">private, don't share</small></h2>
+  <p id="upd">Loading...</p>
+  <div class="stats-grid">
+    <div class="stat big"><b id="s-active">-</b><span>active today (Chicago time)<br><small id="s-active-split"></small></span></div>
+    <div class="stat"><b id="s-installs">-</b><span>total installs<br><small id="s-installs-split"></small></span></div>
+    <div class="stat"><b id="s-visits-today">-</b><span>site visits today</span></div>
+    <div class="stat"><b id="s-visits">-</b><span>site visits, all time</span></div>
+    <div class="stat"><b id="s-downloads">-</b><span>Chrome zip downloads<br><small id="s-dl-today"></small></span></div>
+    <div class="stat"><b id="s-bmcopies">-</b><span>bookmark code copies</span></div>
+    <div class="stat"><b id="s-taps">-</b><span>bookmark taps today</span></div>
+  </div>
+  <h3>Last 7 days</h3>
+  <table class="hist"><thead><tr><th>Day</th><th>Ext</th><th>Script</th><th>BM taps</th><th>Visits</th><th>DLs</th></tr></thead><tbody id="hist"></tbody></table>
+  <p class="small">"Active" = extension + userscript users who opened at least one page that day (one ping each per day). Bookmark taps are counted per tap, since a bookmark can't remember anything between sites. Counts are anonymous totals from abacus.jasoncameron.dev; anyone who knows a key could also add to it, so treat them as rough. <a href="#" id="again">Refresh</a></p>
+</div>
+<script>
+(function () {
+  'use strict';
+  const BASE = 'https://abacus.jasoncameron.dev/get/y2kify-live/';
+  const fmt = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(d);
+  const days = [...Array(7)].map((_, i) => fmt(new Date(Date.now() - i * 864e5)));
+  const today = days[0];
+  const cache = {};
+  // The free counter allows 30 requests per 10 s, so fetch a few at a time.
+  async function get(key) {
+    if (key in cache) return cache[key];
+    try {
+      const r = await fetch(BASE + key, { credentials: 'omit', cache: 'no-store' });
+      cache[key] = r.ok ? Math.max(0, (await r.json()).value || 0) : 0;
+    } catch (e) { cache[key] = 0; }
+    return cache[key];
+  }
+  async function getAll(keys) {
+    const out = {};
+    for (let i = 0; i < keys.length; i += 6) {
+      const chunk = keys.slice(i, i + 6);
+      (await Promise.all(chunk.map(get))).forEach((v, j) => { out[chunk[j]] = v; });
+      if (i + 6 < keys.length) await new Promise(r => setTimeout(r, 2200));
+    }
+    return out;
+  }
+  const $ = id => document.getElementById(id);
+  const n = v => Number(v || 0).toLocaleString('en-US');
+  async function load() {
+    for (const k in cache) delete cache[k];
+    $('upd').textContent = 'Loading...';
+    const top = await getAll(['dau-ext-' + today, 'dau-userscript-' + today, 'bm-taps-' + today, 'installs-ext', 'installs-userscript',
+      'visits', 'visits-' + today, 'downloads', 'downloads-' + today, 'bm-copies']);
+    const ext = top['dau-ext-' + today], us = top['dau-userscript-' + today];
+    $('s-active').textContent = n(ext + us);
+    $('s-active-split').textContent = n(ext) + ' extension · ' + n(us) + ' userscript';
+    $('s-installs').textContent = n(top['installs-ext'] + top['installs-userscript']);
+    $('s-installs-split').textContent = n(top['installs-ext']) + ' ext · ' + n(top['installs-userscript']) + ' script';
+    $('s-visits-today').textContent = n(top['visits-' + today]);
+    $('s-visits').textContent = n(top.visits);
+    $('s-downloads').textContent = n(top.downloads);
+    $('s-dl-today').textContent = n(top['downloads-' + today]) + ' today';
+    $('s-bmcopies').textContent = n(top['bm-copies']);
+    $('s-taps').textContent = n(top['bm-taps-' + today]);
+    $('upd').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT. Loading history...';
+    const keys = [];
+    days.forEach(d => keys.push('dau-ext-' + d, 'dau-userscript-' + d, 'bm-taps-' + d, 'visits-' + d, 'downloads-' + d));
+    const h = await getAll(keys);
+    $('hist').textContent = '';
+    days.forEach(d => {
+      const tr = document.createElement('tr');
+      [d.slice(5), h['dau-ext-' + d], h['dau-userscript-' + d], h['bm-taps-' + d], h['visits-' + d], h['downloads-' + d]].forEach((v, i) => {
+        const td = document.createElement('td'); td.textContent = i ? n(v) : v; tr.appendChild(td);
+      });
+      $('hist').appendChild(tr);
+    });
+    $('upd').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT.';
+  }
+  $('again').addEventListener('click', e => { e.preventDefault(); load(); });
+  load();
+})();
+</script>
+</body>
+</html>
